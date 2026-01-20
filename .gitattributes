@@ -1,0 +1,4 @@
+# Keep LF in the repo so Windows checkouts don't produce noisy diffs
+* text=auto eol=lf
+*.png binary
+*.woff2 binary

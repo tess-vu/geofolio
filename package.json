@@ -1,0 +1,33 @@
+{
+  "name": "tessa-vu-portfolio",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "verify": "node scripts/verify.ts",
+    "contours": "node scripts/crop-contours.ts",
+    "media": "node scripts/fetch-media.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "5.2.8",
+    "@fontsource-variable/space-grotesk": "5.2.10",
+    "astro": "5.16.11"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.6",
+    "mapshaper": "0.6.113",
+    "prettier": "3.8.0",
+    "prettier-plugin-astro": "0.14.1",
+    "typescript": "5.9.3"
+  }
+}

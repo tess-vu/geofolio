@@ -1,0 +1,17 @@
+# Build / Deps
+dist/
+.astro/
+node_modules/
+package-lock.json
+
+# Content
+src/content/
+
+# Large stuff
+src/assets/
+src/data/spatial/
+contours-src/
+public/
+
+# Local scratch
+.scratch/

@@ -1,0 +1,21 @@
+# build output
+dist/
+# generated types
+.astro/
+# dependencies
+node_modules/
+# logs
+npm-debug.log*
+# environment
+.env
+.env.*
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+
+# contour source data (GeoJSON + QGIS .qmd, EPSG:4326); only cropped SVGs are committed
+src/data/spatial/
+# npm run contours scratch: previews, extent cache, temp exports
+contours-src/
