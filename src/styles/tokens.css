@@ -1,0 +1,111 @@
+/*
+ * Static tokens. Palette-specific roles come from /palettes.css (generated from palettes.ts):
+ *   --paper-pure  --paper-neutral  --ink  --accent  --accent-2  --accent-text
+ *   --line-lo  --line-hi  --focus
+ * Everything below derives from those
+ */
+:root {
+  /* color (derived) */
+  --tint: 0.5; /* 0 = palette color paper, 1 = near-neutral paper, set at runtime on <html> */
+  --paper: color-mix(in oklch, var(--paper-pure), var(--paper-neutral) calc(var(--tint) * 100%));
+  /* neutral blends use oklab: oklch would swing through unrelated hues (blue + yellow -> green) */
+  --rule: color-mix(in oklab, var(--ink) 28%, var(--paper));
+  --rule-strong: color-mix(in oklab, var(--ink) 60%, var(--paper));
+  --tile-frame: color-mix(in oklab, var(--line-lo) 70%, var(--paper));
+  /* fixed (palette-independent) red for active triangle on /about */
+  --active-mark: oklch(0.58 0.22 27);
+  color-scheme: light;
+
+  /* Type */
+  --font-text: 'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  /*
+   * Display face defaults to text face, /style can override. Must cover Vietnamese or stay on Latin-only text
+   */
+  --font-display: var(--font-text);
+  --display-weight: 700;
+  --display-tracking: -0.035em;
+
+  /* Modular scale, ratio 1.25 from 1rem */
+  --step--2: 0.69rem;
+  --step--1: 0.83rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.56rem;
+  --step-3: 1.95rem;
+  --step-4: 2.44rem;
+  --step-display: clamp(3.25rem, 11vw, 9.5rem);
+
+  /* Line Heights: Vietnamese stacks two marks (e.g. Ẩ, Ỗ, ặ), so VI gets more room */
+  --lh-body: 1.55;
+  --lh-vi: 1.7;
+  --lh-label: 1.5;
+  --lh-display-vi: 1.32;
+
+  /* space (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 5rem;
+  --measure: 64ch;
+  --page-max: 84rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+
+  /* Lines */
+  --hairline: 1px;
+  --contour-w: 0.75px;
+  --contour-w-index: 1.6px;
+
+  /* Motion: One shared spring-like easing */
+  --ease-spring: cubic-bezier(0.2, 0.9, 0.25, 1.08);
+  --dur-fast: 160ms;
+  --dur-spring: 520ms;
+
+  /* Specials, used sparingly */
+  --iris: linear-gradient(90deg, oklch(0.86 0.11 195), oklch(0.82 0.1 285), oklch(0.8 0.13 350));
+  --foil: linear-gradient(135deg, #7a5a18, #c9a23f 30%, #fff2b3 50%, #d9b453 68%, #7a5a18);
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    /* Underdamped spring, ~8% overshoot, settles by ~70% of duration */
+    --ease-spring: linear(
+      0,
+      0.111 5.6%,
+      0.346 11.1%,
+      0.599 16.7%,
+      0.81 22.2%,
+      0.958 27.8%,
+      1.043 33.3%,
+      1.079 38.9%,
+      1.082 44.4%,
+      1.067 50%,
+      1.046 55.6%,
+      1.026 61.1%,
+      1.01 66.7%,
+      1 72.2%,
+      0.995 77.8%,
+      0.993 83.3%,
+      0.994 88.9%,
+      0.995 94.4%,
+      1
+    );
+  }
+}
+
+:root[data-theme='uv'] {
+  color-scheme: dark;
+  --rule: color-mix(in oklab, var(--line-lo) 40%, var(--paper));
+  --tile-frame: color-mix(in oklab, var(--line-lo) 55%, var(--paper));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-spring: 0ms;
+  }
+}
