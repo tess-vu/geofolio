@@ -2,6 +2,7 @@
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
+import { bootstrapScript } from '../lib/bootstrap.ts';
 import { withBase } from '../lib/paths.ts';
 
 interface Props {
@@ -20,6 +21,7 @@ const { title } = Astro.props;
     <link rel="icon" href={withBase('favicon.svg')} type="image/svg+xml" />
     <!-- Palette Roles: Render-blocking on purpose so attributes set below never flash -->
     <link rel="stylesheet" href={withBase('palettes.css')} />
+    <script is:inline set:html={bootstrapScript()} />
   </head>
   <body>
     <slot />
