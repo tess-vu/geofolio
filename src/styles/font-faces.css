@@ -1,0 +1,175 @@
+@font-face {
+  font-family: 'Barber';
+  src: url('../assets/fonts/Barber-v2.0-1/Barber-v2.0/Fonts/Barber-Complete.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Barber Fill';
+  src: url('../assets/fonts/Barber-v2.0-1/Barber-v2.0/Fonts/Barber-Fill.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Barber Outline';
+  src: url('../assets/fonts/Barber-v2.0-1/Barber-v2.0/Fonts/Barber-Outline.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Barber Right';
+  src: url('../assets/fonts/Barber-v2.0-1/Barber-v2.0/Fonts/Barber-Right.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Barber Shadow';
+  src: url('../assets/fonts/Barber-v2.0-1/Barber-v2.0/Fonts/Barber-Shadow.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Danhda';
+  src: url('../assets/fonts/Danhda-v2.0-1/Danhda-v2.0/Fonts/DanhDa-Bold.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Finesse';
+  src: url('../assets/fonts/Finesse-v2.0/Finesse-v2.0/Fonts/Finesse-Roman.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Finesse Flair';
+  src: url('../assets/fonts/Finesse-v2.0/Finesse-v2.0/Fonts/Finesse-Flair.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Finesse Future';
+  src: url('../assets/fonts/Finesse-v2.0/Finesse-v2.0/Fonts/Finesse-Future.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Finesse Italic';
+  src: url('../assets/fonts/Finesse-v2.0/Finesse-v2.0/Fonts/Finesse-Italic.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Finesse Oblique';
+  src: url('../assets/fonts/Finesse-v2.0/Finesse-v2.0/Fonts/Finesse-Oblique.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Patriot';
+  src: url('../assets/fonts/Patriot-v1.0-1/Patriot-v1.0/Fonts/Patriot-Light.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Patriot';
+  src: url('../assets/fonts/Patriot-v1.0-1/Patriot-v1.0/Fonts/Patriot-Regular.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Patriot';
+  src: url('../assets/fonts/Patriot-v1.0-1/Patriot-v1.0/Fonts/Patriot-Medium.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Patriot';
+  src: url('../assets/fonts/Patriot-v1.0-1/Patriot-v1.0/Fonts/Patriot-Bold.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Patriot';
+  src: url('../assets/fonts/Patriot-v1.0-1/Patriot-v1.0/Fonts/Patriot-UltraBold.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Patriot';
+  src: url('../assets/fonts/Patriot-v1.0-1/Patriot-v1.0/Fonts/Patriot-Black.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Westgate';
+  src: url('../assets/fonts/Westgate-v2.0-1/Westgate-v2.0/Fonts/Westgate-Thin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Westgate';
+  src: url('../assets/fonts/Westgate-v2.0-1/Westgate-v2.0/Fonts/Westgate-Light.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Westgate';
+  src: url('../assets/fonts/Westgate-v2.0-1/Westgate-v2.0/Fonts/Westgate-Regular.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Westgate';
+  src: url('../assets/fonts/Westgate-v2.0-1/Westgate-v2.0/Fonts/Westgate-Semibold.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Westgate';
+  src: url('../assets/fonts/Westgate-v2.0-1/Westgate-v2.0/Fonts/Westgate-Bold.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
