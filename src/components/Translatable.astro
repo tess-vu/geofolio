@@ -1,0 +1,120 @@
+---
+/**
+ * English text w/ superscript "Tiếng Việt" toggle in top-right corner. Click scrambles text into Vietnamese version (and back).
+ * Usage: <Translatable en="..." vi="..." class="lede" />
+ */
+import { LABELS } from '../i18n/labels.ts';
+
+type Tag = 'p' | 'div' | 'span' | 'section';
+
+interface Props {
+  en: string;
+  vi: string;
+  'as'?: Tag;
+  class?: string;
+}
+
+const { en, vi, as: Element = 'p', class: className } = Astro.props;
+const enText = en.normalize('NFC');
+const viText = vi.normalize('NFC');
+---
+
+<Element class:list={['translatable', className]} data-translatable data-en={enText} data-vi={viText}>
+  <button
+    type="button"
+    class="translatable__toggle"
+    lang="vi"
+    aria-pressed="false"
+    aria-label={`${LABELS.translate.vi} / ${LABELS.translate.en}`}
+    title={`${LABELS.translate.en} / ${LABELS.translate.vi}`}
+  >
+    {LABELS.translate.vi}
+  </button>
+  <span class="translatable__text" lang="en" aria-live="polite">
+    {enText}
+  </span>
+</Element>
+
+<script>
+  import { scrambleText } from '../lib/scramble.ts';
+
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-translatable]')) {
+    const button = root.querySelector<HTMLButtonElement>('.translatable__toggle');
+    const text = root.querySelector<HTMLElement>('.translatable__text');
+    const en = root.dataset.en ?? '';
+    const vi = root.dataset.vi ?? '';
+    if (!button || !text || !vi) continue;
+
+    let showingVi = false;
+    let running: ReturnType<typeof scrambleText> | undefined;
+
+    button.addEventListener('click', () => {
+      running?.cancel();
+      const from = text.textContent ?? '';
+      showingVi = !showingVi;
+      const to = showingVi ? vi : en;
+      button.setAttribute('aria-pressed', String(showingVi));
+      text.lang = showingVi ? 'vi' : 'en';
+
+      if (reduceMotion.matches) {
+        text.textContent = to;
+        return;
+      }
+      text.setAttribute('aria-busy', 'true');
+      // Longer texts get slightly longer sweep, capped so paragraph doesn't drag
+      const duration = Math.min(600 + to.length * 1.2, 1800);
+      running = scrambleText(text, from, to, { duration });
+      running.finished.then(() => text.removeAttribute('aria-busy'));
+    });
+  }
+</script>
+
+<style>
+  .translatable__toggle {
+    float: right;
+    position: relative;
+    top: -0.9em;
+    margin-inline-start: 0.5em;
+    padding: 0.08em 0.38em;
+    border: 0;
+    background: var(--active-mark);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .translatable__toggle:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .translatable__toggle:hover {
+    background: var(--ink);
+    color: #000;
+  }
+  :global(html[data-theme='daylight']) .translatable__toggle:not([aria-pressed='true']) {
+    color: #000;
+  }
+  :global(html[data-theme='daylight']) .translatable__toggle:hover:not([aria-pressed='true']) {
+    background: var(--ink);
+    color: #fff;
+  }
+  .translatable__toggle[aria-pressed='true'] {
+    background: var(--active-mark);
+    color: #fff;
+    outline: 1px solid #fff;
+    outline-offset: 1px;
+  }
+  :global(html[data-theme='daylight']) .translatable__toggle[aria-pressed='true'] {
+    color: #000;
+    outline-color: #000;
+  }
+  :global(html[data-theme='uv']) .translatable__toggle:hover:not([aria-pressed='true']) {
+    background: var(--accent-2);
+    color: #000;
+  }
+</style>

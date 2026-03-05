@@ -3,6 +3,7 @@
  * Design-system test bench (noindex)
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import BiLabel from '../components/BiLabel.astro';
 import { FONT_DEFAULTS, FONT_GROUPS } from '../data/fonts.ts';
 import { PALETTES, DEFAULTS, contrastTable } from '../styles/palettes.ts';
 
@@ -33,19 +34,22 @@ const fmt = (n: number) => n.toFixed(2);
   <div class="page bench">
     <header class="bench__head">
       <h1>Design System</h1>
+      <BiLabel label="design_system" />
     </header>
 
     <section class="panel" aria-labelledby="panel-title">
       <h2 id="panel-title">Controls</h2>
       <div class="panel__grid">
         <label class="field">
-          Palette
+          <BiLabel label="palette" />
           <select id="ctl-palette">
             {PALETTES.map((p) => <option value={p.id}>{`${p.no} ${p.id}`}</option>)}
           </select>
         </label>
         <fieldset class="field">
-          <legend> Theme </legend>
+          <legend>
+            <BiLabel label="theme" />
+          </legend>
           <label class="choice">
             <input type="radio" name="ctl-theme" value="daylight" /> Daylight
           </label>
@@ -260,6 +264,36 @@ const fmt = (n: number) => n.toFixed(2);
             </div>
           ))
         }
+      </div>
+    </section>
+
+    <section aria-labelledby="bl-title">
+      <h2 id="bl-title">BiLabel</h2>
+      <div class="demo-grid">
+        <div>
+          <p class="hint mono">inline</p>
+          <BiLabel label="project" />
+        </div>
+        <div>
+          <p class="hint mono">stacked</p>
+          <BiLabel label="coordinates" layout="stacked" />
+        </div>
+        <div>
+          <p class="hint mono">vi-first</p>
+          <BiLabel label="elevation" order="vi-first" />
+        </div>
+        <div>
+          <p class="hint mono">uppercase</p>
+          <BiLabel label="location" uppercase />
+        </div>
+        <div>
+          <p class="hint mono">uppercase stacked</p>
+          <BiLabel en="Place of Origin" vi="Quê Quán" layout="stacked" uppercase />
+        </div>
+        <div>
+          <p class="hint mono">ad hoc</p>
+          <BiLabel en="Height" vi="Chiều Cao" />
+        </div>
       </div>
     </section>
   </div>
@@ -547,5 +581,11 @@ const fmt = (n: number) => n.toFixed(2);
   .s-stack {
     /* two lines touching, tightest case for stacked marks */
     line-height: var(--lh-display-vi);
+  }
+
+  .demo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: var(--space-4);
   }
 </style>

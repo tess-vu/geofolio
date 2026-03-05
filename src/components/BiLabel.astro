@@ -1,0 +1,103 @@
+---
+/**
+ * EN / VI label. Both strings lang-tagged, square separator is decorative
+ * Usage: <BiLabel label="project" />  or  <BiLabel en="Height" vi="Chiều Cao" layout="stacked" />
+ */
+import { LABELS, type LabelKey } from '../i18n/labels.ts';
+
+type Tag = 'span' | 'p' | 'div' | 'dt' | 'dd' | 'h1' | 'h2' | 'h3' | 'li';
+
+interface Props {
+  label?: LabelKey;
+  en?: string;
+  vi?: string;
+  layout?: 'inline' | 'stacked';
+  order?: 'en-first' | 'vi-first';
+  uppercase?: boolean;
+  'as'?: Tag;
+  class?: string;
+}
+
+const {
+  label,
+  en: enProp,
+  vi: viProp,
+  layout = 'inline',
+  order = 'en-first',
+  uppercase = false,
+  as: Element = 'span',
+  class: className,
+} = Astro.props;
+
+const pair = label ? LABELS[label] : undefined;
+const en = (enProp ?? pair?.en)?.normalize('NFC');
+const vi = (viProp ?? pair?.vi)?.normalize('NFC');
+if (!en || !vi) {
+  throw new Error(`BiLabel needs a known \`label\` key or both \`en\` and \`vi\` (got label=${label ?? '(none)'})`);
+}
+
+const parts = [
+  { lang: 'en', text: en },
+  { lang: 'vi', text: vi },
+];
+if (order === 'vi-first') parts.reverse();
+const [first, second] = parts as [(typeof parts)[number], (typeof parts)[number]];
+---
+
+<Element class:list={['bilabel', className]} data-layout={layout} data-upper={uppercase ? '' : undefined}>
+  <span class="bilabel__part" lang={first.lang}>
+    {first.text}
+  </span>{' '}
+  <span class="bilabel__sep" aria-hidden="true"></span>{' '}
+  <span class="bilabel__part" lang={second.lang}>
+    {second.text}
+  </span>
+</Element>
+
+<style>
+  .bilabel {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.5em;
+    font-family: var(--font-mono);
+    font-size: var(--bilabel-size, var(--step--2));
+    font-weight: 450;
+    line-height: var(--lh-label);
+    letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Lang-tagged parts keep label line-height but never less than VI needs */
+  .bilabel__part:lang(vi) {
+    line-height: max(var(--lh-label), 1.5);
+  }
+
+  .bilabel__sep {
+    flex: none;
+    align-self: center;
+    width: 0.45em;
+    height: 0.45em;
+    background: var(--bilabel-sep, currentColor);
+  }
+
+  .bilabel[data-layout='stacked'] {
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: 0.05em;
+  }
+
+  .bilabel[data-layout='stacked'] .bilabel__sep {
+    display: none;
+  }
+
+  .bilabel[data-upper] {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* Uppercase Vietnamese stacks marks above cap height (Ổ, Ẫ), give extra room */
+  .bilabel[data-upper] .bilabel__part:lang(vi) {
+    line-height: 1.75;
+  }
+</style>
