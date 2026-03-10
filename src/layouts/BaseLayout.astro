@@ -4,30 +4,49 @@ import '@fontsource-variable/jetbrains-mono';
 import '../styles/font-faces.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import BiLabel from '../components/BiLabel.astro';
 import { bootstrapScript } from '../lib/bootstrap.ts';
+import { DEFAULTS } from '../styles/palettes.ts';
 import { withBase } from '../lib/paths.ts';
+import { SITE } from '../data/site.ts';
+import type { NavId } from '../lib/nav.ts';
 
 interface Props {
   title: string;
+  description?: string;
   noindex?: boolean;
+  current?: NavId;
 }
 
-const { title, noindex = false } = Astro.props;
+const { title, description = SITE.description, noindex = false, current } = Astro.props;
+const fullTitle = title === SITE.name ? title : `${title} · ${SITE.name}`;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-palette={DEFAULTS.palette} data-flip="false">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {canonical && !noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" href={withBase('favicon.svg')} type="image/svg+xml" />
     <!-- Palette Roles: Render-blocking on purpose so attributes set below never flash -->
     <link rel="stylesheet" href={withBase('palettes.css')} />
     <script is:inline set:html={bootstrapScript()} />
   </head>
   <body>
-    <slot />
+    <a class="skip-link" href="#main">
+      <BiLabel label="skip" />
+    </a>
+    <SiteHeader current={current} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
   </body>
 </html>

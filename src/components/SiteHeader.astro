@@ -1,0 +1,127 @@
+---
+import BiLabel from './BiLabel.astro';
+import { withBase } from '../lib/paths.ts';
+import type { LabelKey } from '../i18n/labels.ts';
+import { SITE } from '../data/site.ts';
+import type { NavId } from '../lib/nav.ts';
+
+interface Props {
+  current?: NavId;
+}
+const { current } = Astro.props;
+
+const nav: { key: LabelKey; href: string; id?: NavId }[] = [
+  { key: 'works', href: withBase('works/'), id: 'works' },
+  { key: 'reflections', href: withBase('reflections/'), id: 'reflections' },
+  { key: 'about', href: withBase('about/'), id: 'about' },
+  { key: 'contact', href: '#contact' },
+];
+---
+
+<header class="site-header">
+  <div class="site-header__inner page">
+    <a class="wordmark" href={withBase('')} aria-current={current === 'home' ? 'page' : undefined}>
+      <span class="wordmark__mark" aria-hidden="true"></span>
+      {SITE.name}
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={item.id && item.id === current ? 'page' : undefined}>
+                <BiLabel label={item.key} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">
+      <span class="theme-toggle__opt" data-opt="daylight"> Daylight </span>
+      <span aria-hidden="true">{' / '}</span>
+      <span class="theme-toggle__opt" data-opt="uv"> UV </span>
+    </button>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: relative;
+    border-block-end: var(--hairline) solid var(--rule);
+  }
+  /* iridescent 2px rule under header */
+  .site-header::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: -2px;
+    height: 2px;
+    background: var(--iris);
+    opacity: 0.85;
+  }
+  .site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+    padding-block: var(--space-3);
+  }
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: var(--step-1);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  .wordmark__mark {
+    width: 0.9em;
+    height: 0.8em;
+    background: var(--accent);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+  nav {
+    margin-inline-start: auto;
+  }
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  nav a {
+    display: inline-block;
+    padding-block: var(--space-1);
+    color: var(--ink);
+    text-decoration: none;
+    border-block-end: 1px solid transparent;
+    --bilabel-size: var(--step--1);
+  }
+  nav a:hover,
+  nav a[aria-current='page'] {
+    border-block-end-color: currentColor;
+  }
+  .theme-toggle {
+    display: inline-flex;
+    gap: 0.35em;
+    padding: var(--space-1) var(--space-2);
+    border: var(--hairline) solid var(--rule-strong);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    font: 500 var(--step--1) / 1.4 var(--font-mono);
+    cursor: pointer;
+  }
+  :global(html:not([data-theme='uv'])) .theme-toggle__opt[data-opt='daylight'],
+  :global(html[data-theme='uv']) .theme-toggle__opt[data-opt='uv'] {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    font-weight: 700;
+  }
+</style>

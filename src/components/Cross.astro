@@ -1,0 +1,38 @@
+---
+/** Decorative survey crosshair "+" (graticule tick / bullet). */
+interface Props {
+  size?: number; // px, arm-to-arm
+  weight?: number; // px
+  class?: string;
+}
+const { size = 12, weight = 1, class: className } = Astro.props;
+---
+
+<span class:list={['cross', className]} style={`--cross-s:${size}px;--cross-w:${weight}px`} aria-hidden="true"></span>
+
+<style>
+  .cross {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: var(--cross-s);
+    height: var(--cross-s);
+    color: var(--cross-color, var(--line-lo));
+  }
+  .cross::before,
+  .cross::after {
+    content: '';
+    position: absolute;
+    background: currentColor;
+  }
+  .cross::before {
+    inset-inline: 0;
+    top: calc(50% - var(--cross-w) / 2);
+    height: var(--cross-w);
+  }
+  .cross::after {
+    inset-block: 0;
+    left: calc(50% - var(--cross-w) / 2);
+    width: var(--cross-w);
+  }
+</style>
