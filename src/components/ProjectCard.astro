@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Tile from './Tile.astro';
+import { withBase } from '../lib/paths.ts';
+import { formatMonth } from '../lib/format.ts';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  headingLevel?: 2 | 3;
+}
+
+const { project, headingLevel = 2 } = Astro.props;
+const { id, data } = project;
+---
+
+<Tile
+  code={data.code}
+  index={data.index}
+  badge={data.wip ? 'WIP' : undefined}
+  title={data.title}
+  titleVi={data.titleVi}
+  subtitle={formatMonth(data.date)}
+  href={withBase(`works/${id}/`)}
+  lat={data.lat}
+  lon={data.lon}
+  headingLevel={headingLevel}
+/>

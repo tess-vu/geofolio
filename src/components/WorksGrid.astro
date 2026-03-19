@@ -1,0 +1,20 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+  headingLevel?: 2 | 3;
+}
+const { projects, headingLevel = 2 } = Astro.props;
+---
+
+<ul class="tile-grid" role="list">
+  {
+    projects.map((p) => (
+      <li>
+        <ProjectCard project={p} headingLevel={headingLevel} />
+      </li>
+    ))
+  }
+</ul>

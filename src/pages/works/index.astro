@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BiLabel from '../../components/BiLabel.astro';
+import SkillFilter from '../../components/SkillFilter.astro';
+import WorksGrid from '../../components/WorksGrid.astro';
+import { getProjects, skillCounts } from '../../lib/content.ts';
+
+const projects = await getProjects();
+const counts = skillCounts(projects);
+---
+
+<BaseLayout title="Works" current="works">
+  <div class="page listing">
+    <header class="listing__head">
+      <h1>Works</h1>
+      <BiLabel label="works" />
+    </header>
+    <SkillFilter counts={counts} total={projects.length} />
+    <WorksGrid projects={projects} />
+  </div>
+</BaseLayout>

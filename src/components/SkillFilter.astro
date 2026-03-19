@@ -1,0 +1,84 @@
+---
+/** Skill links, static pages, no JS: Each skill is own URL */
+import BiLabel from './BiLabel.astro';
+import { SKILLS, SKILL_IDS, type SkillId } from '../data/skills.ts';
+import { withBase } from '../lib/paths.ts';
+
+interface Props {
+  counts: Partial<Record<SkillId, number>>;
+  total: number;
+  current?: SkillId;
+}
+const { counts, total, current } = Astro.props;
+const skills = SKILL_IDS.filter((id) => (counts[id] ?? 0) > 0);
+---
+
+<nav class="filter" aria-labelledby="filter-label">
+  <p id="filter-label" class="filter__label">
+    <BiLabel label="skills" />
+  </p>
+  <ul role="list">
+    <li>
+      <a href={withBase('works/')} aria-current={current ? undefined : 'page'}>
+        <BiLabel label="all_skills" />
+        <span class="count">{total}</span>
+      </a>
+    </li>
+    {
+      skills.map((id) => (
+        <li>
+          <a href={withBase(`categories/${id}/`)} aria-current={current === id ? 'page' : undefined}>
+            {SKILLS[id].en === SKILLS[id].vi ? (
+              <span class="plain">{SKILLS[id].en}</span>
+            ) : (
+              <BiLabel en={SKILLS[id].en} vi={SKILLS[id].vi} />
+            )}
+            <span class="count">{counts[id]}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .filter {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .filter__label {
+    --bilabel-size: var(--step--2);
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-2);
+    border: var(--hairline) solid var(--rule-strong);
+    color: var(--ink);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    --bilabel-size: var(--step--1);
+  }
+  a:hover {
+    border-color: var(--ink);
+  }
+  a[aria-current='page'] {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .count {
+    font-size: var(--step--2);
+    font-variant-numeric: tabular-nums;
+  }
+</style>

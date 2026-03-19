@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BiLabel from '../../components/BiLabel.astro';
+import SkillFilter from '../../components/SkillFilter.astro';
+import WorksGrid from '../../components/WorksGrid.astro';
+import { getProjects, skillCounts } from '../../lib/content.ts';
+import { SKILLS, SKILL_IDS, type SkillId } from '../../data/skills.ts';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return SKILL_IDS.filter((id) => projects.some((p) => p.data.skills.includes(id))).map((id) => ({
+    params: { slug: id },
+    props: { skill: id },
+  }));
+}
+
+interface Props {
+  skill: SkillId;
+}
+const { skill } = Astro.props;
+const all = await getProjects();
+const projects = all.filter((p) => p.data.skills.includes(skill));
+const counts = skillCounts(all);
+const name = SKILLS[skill];
+---
+
+<BaseLayout title={`${name.en} Works`} current="works">
+  <div class="page listing">
+    <header class="listing__head">
+      <h1>{name.en}</h1>
+      <BiLabel label="works" />
+      {
+        name.vi !== name.en && (
+          <p lang="vi" class="vi">
+            {name.vi}
+          </p>
+        )
+      }
+    </header>
+    <SkillFilter counts={counts} total={all.length} current={skill} />
+    <WorksGrid projects={projects} />
+  </div>
+</BaseLayout>
+
+<style>
+  .vi {
+    font-size: var(--step-1);
+  }
+</style>
