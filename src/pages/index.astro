@@ -1,12 +1,24 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BiLabel from '../components/BiLabel.astro';
+import ContourAuto from '../components/ContourAuto.astro';
 import { withBase } from '../lib/paths.ts';
 import { SITE } from '../data/site.ts';
 ---
 
 <BaseLayout title={SITE.name} current="home">
   <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__contours" aria-hidden="true">
+      <ContourAuto
+        file={SITE.heroContour}
+        seed="tess-vu"
+        width={1600}
+        height={900}
+        levels={26}
+        frequency={2.8}
+        cell={8}
+      />
+    </div>
     <div class="page hero__inner">
       <h1 id="hero-title" class="hero__name">
         {SITE.name}
@@ -28,6 +40,14 @@ import { SITE } from '../data/site.ts';
     display: grid;
     align-items: end;
     border-block-end: var(--hairline) solid var(--rule);
+  }
+  .hero__contours {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    /* Contours fade out behind name so text stays legible */
+    -webkit-mask-image: linear-gradient(100deg, transparent 0 18%, #000 62%);
+    mask-image: linear-gradient(100deg, transparent 0 18%, #000 62%);
   }
   .hero__inner {
     display: grid;

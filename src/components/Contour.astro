@@ -1,0 +1,53 @@
+---
+/**
+ * Build-time contour SVG. Zero client JS. Same seed + props => identical markup.
+ * Stroke color = mix(--line-lo, --line-hi) by each level's --t, every Nth level is index contour.
+ */
+import { generateContours, type ContourOptions } from '../lib/contours.ts';
+
+interface Props extends Omit<ContourOptions, 'width' | 'height'> {
+  width?: number;
+  height?: number;
+  /** Show peak marker + elevation at highest point */
+  peak?: boolean;
+  /** Slice fills box (default), meet letterboxes */
+  fit?: 'slice' | 'meet';
+  /** Accessible description; omit for decorative use (default) */
+  title?: string;
+  class?: string;
+}
+
+const { width = 320, height = 200, peak = false, fit = 'slice', title, class: className, ...opts } = Astro.props;
+const r = generateContours({ width, height, ...opts });
+const minor = r.levels.filter((l) => !l.index && l.d);
+const major = r.levels.filter((l) => l.index && l.d);
+const style = (t: number) => `--t:${t.toFixed(3)}`;
+---
+
+<svg
+  class:list={['contour', className]}
+  viewBox={`0 0 ${width} ${height}`}
+  preserveAspectRatio={`xMidYMid ${fit}`}
+  xmlns="http://www.w3.org/2000/svg"
+  focusable="false"
+  role={title ? 'img' : undefined}
+  aria-label={title}
+  aria-hidden={title ? undefined : 'true'}
+>
+  <g class="contour__minor">
+    {minor.map((l) => <path d={l.d} style={style(l.t)} />)}
+  </g>
+  <g class="contour__major">
+    {major.map((l) => <path d={l.d} style={style(l.t)} />)}
+  </g>
+  {
+    peak && (
+      <g class="contour__peak" transform={`translate(${r.peak.x} ${r.peak.y})`}>
+        <path d="M0 -5.5L5 3H-5Z" />
+        <text x="7.5" y="3">
+          {r.peak.elevation}
+        </text>
+      </g>
+    )
+  }
+</svg>

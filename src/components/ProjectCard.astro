@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Tile from './Tile.astro';
+import ContourAuto from './ContourAuto.astro';
 import { withBase } from '../lib/paths.ts';
 import { formatMonth } from '../lib/format.ts';
 
@@ -11,6 +12,8 @@ interface Props {
 
 const { project, headingLevel = 2 } = Astro.props;
 const { id, data } = project;
+// Explicit file > crop named after slug (from `npm run contours`) > generated
+const file = data.contours ?? (data.contourSource ? id : undefined);
 ---
 
 <Tile
@@ -24,4 +27,15 @@ const { id, data } = project;
   lat={data.lat}
   lon={data.lon}
   headingLevel={headingLevel}
-/>
+>
+  <ContourAuto
+    slot="map"
+    file={file}
+    variant="thumb"
+    mask={data.contoursMask}
+    seed={id}
+    width={320}
+    height={200}
+    peak
+  />
+</Tile>

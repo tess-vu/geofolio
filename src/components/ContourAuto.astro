@@ -1,0 +1,34 @@
+---
+/**
+ * Provided contours when file exists, generated contours otherwise.
+ * `file` can be "philadelphia", "philadelphia.svg" or "my-scan.png".
+ * `variant="thumb"` prefers "<name>-thumb.svg" (small, for tiles).
+ */
+import Contour from './Contour.astro';
+import ContourAsset from './ContourAsset.astro';
+import { findContourFile } from '../lib/contour-files.ts';
+import type { ContourOptions } from '../lib/contours.ts';
+
+interface Props extends Partial<Omit<ContourOptions, 'seed'>> {
+  file?: string;
+  seed: string;
+  variant?: 'full' | 'thumb';
+  mask?: 'alpha' | 'luminance';
+  peak?: boolean;
+  class?: string;
+}
+
+const { file, seed, variant = 'full', mask, peak, class: className, ...gen } = Astro.props;
+const found = findContourFile(file, variant);
+if (file && !found && import.meta.env.DEV) {
+  console.warn(`[contours] "${file}" not found in src/assets/contours/; using generated contours (seed "${seed}")`);
+}
+---
+
+{
+  found ? (
+    <ContourAsset file={found} mask={mask} class={className} />
+  ) : (
+    <Contour seed={seed} peak={peak} class={className} {...gen} />
+  )
+}

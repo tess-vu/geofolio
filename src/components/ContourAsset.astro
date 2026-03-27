@@ -1,0 +1,50 @@
+---
+/**
+ * Renders contour file from src/assets/contours/. SVGs read at build time, hard-coded colors stripped, recolored by same CSS as <Contour>. PNGs become CSS mask over --line-lo -> --line-hi gradient (lines on transparent background, or white on black w/ mask="luminance").
+ * Output wrapped in HTML layers (base + index or elevation band) so tiles drift each layer with composited transform instead of repainting SVG
+ */
+import type { ImageMetadata } from 'astro';
+import { prepareContourSvg, splitContourLayers } from '../lib/svg.ts';
+import { DRIFT_BAND_THUMBS, readContourSvg } from '../lib/contour-files.ts';
+
+interface Props {
+  /** File name in src/assets/contours/ (must exist; use <ContourAuto> for fallbacks) */
+  file: string;
+  mask?: 'alpha' | 'luminance';
+  class?: string;
+}
+
+const { file, mask = 'alpha', class: className } = Astro.props;
+const name = file.split(/[\\/]/).pop() ?? file;
+const isSvg = /\.svg$/i.test(name);
+
+// PNG metadata only (cheap), Vite emits files and returns hashed URLs
+const pngFiles = import.meta.glob<ImageMetadata>('/src/assets/contours/*.png', { import: 'default', eager: true });
+const png = isSvg ? undefined : pngFiles[`/src/assets/contours/${name}`];
+
+const prepared = isSvg
+  ? prepareContourSvg(readContourSvg(name), ['contour', 'contour--provided', className].filter(Boolean).join(' '))
+  : undefined;
+if (!prepared && !png) throw new Error(`ContourAsset: "${name}" not found in src/assets/contours/`);
+const layers = prepared
+  ? splitContourLayers(prepared.svg, { preferElevationBands: DRIFT_BAND_THUMBS.has(name) })
+  : undefined;
+
+const maskStyle = png
+  ? `-webkit-mask-image:url("${png.src}");mask-image:url("${png.src}");aspect-ratio:${png.width}/${png.height}`
+  : undefined;
+---
+
+<div class="contour-layers" aria-hidden="true">
+  <div class="contour-layer contour-layer--base">
+    {layers && <Fragment set:html={layers.base} />}
+    {png && <div class:list={['contour-raster', className]} data-mask={mask} style={maskStyle} />}
+  </div>
+  {
+    layers?.front && (
+      <div class={`contour-layer contour-layer--${layers.frontKind}`}>
+        <Fragment set:html={layers.front} />
+      </div>
+    )
+  }
+</div>

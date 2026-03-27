@@ -4,6 +4,8 @@
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BiLabel from '../components/BiLabel.astro';
+import Contour from '../components/Contour.astro';
+import ContourAsset from '../components/ContourAsset.astro';
 import { FONT_DEFAULTS, FONT_GROUPS } from '../data/fonts.ts';
 import { PALETTES, DEFAULTS, contrastTable } from '../styles/palettes.ts';
 
@@ -294,6 +296,36 @@ const fmt = (n: number) => n.toFixed(2);
           <p class="hint mono">ad hoc</p>
           <BiLabel en="Height" vi="Chiều Cao" />
         </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="co-title">
+      <h2 id="co-title">Contours</h2>
+      <div class="contours-grid">
+        <figure>
+          <div class="frame">
+            <Contour seed="style-a" peak />
+          </div>
+          <figcaption class="mono">generated, seed "style-a", peak</figcaption>
+        </figure>
+        <figure>
+          <div class="frame">
+            <Contour seed="style-b" levels={20} warp={0.9} indexEvery={4} />
+          </div>
+          <figcaption class="mono">generated, 20 levels, warp 0.9</figcaption>
+        </figure>
+        <figure>
+          <div class="frame">
+            <ContourAsset file="sample-export.svg" />
+          </div>
+          <figcaption class="mono">provided SVG, data-elev -> --t</figcaption>
+        </figure>
+        <figure>
+          <div class="frame">
+            <ContourAsset file="sample-raster.png" />
+          </div>
+          <figcaption class="mono">provided PNG, alpha mask</figcaption>
+        </figure>
       </div>
     </section>
   </div>
@@ -587,5 +619,24 @@ const fmt = (n: number) => n.toFixed(2);
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
     gap: var(--space-4);
+  }
+
+  .contours-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: var(--space-4);
+  }
+  figure {
+    margin: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+  figcaption {
+    font-size: var(--step--2);
+  }
+  .frame {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: var(--hairline) solid var(--tile-frame);
   }
 </style>

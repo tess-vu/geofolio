@@ -1,0 +1,69 @@
+/* Shared by <Contour> (generated) and <ContourAsset> (provided SVG/PNG), loaded globally from BaseLayout */
+.contour {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.contour path,
+.contour polyline,
+.contour line,
+.contour polygon,
+.contour circle,
+.contour ellipse,
+.contour rect {
+  fill: none;
+  stroke: color-mix(in oklch, var(--line-lo), var(--line-hi) calc(var(--t, 0.5) * 100%));
+  stroke-width: var(--contour-w);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.contour .contour__major path {
+  stroke-width: var(--contour-w-index);
+}
+.contour .contour__peak path {
+  fill: var(--active-mark);
+  stroke: none;
+}
+.contour .contour__peak text {
+  fill: var(--accent-text);
+  font: 600 8.5px/1 var(--font-mono);
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+[data-theme='uv'] .contour__minor,
+[data-theme='uv'] .contour__major {
+  filter: drop-shadow(0 0 1.2px color-mix(in oklch, var(--line-hi) 55%, transparent));
+}
+
+/* <ContourAsset> layers, stacked HTML boxes so drift transforms stay on compositor */
+.contour-layers {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.contour-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.contour-raster {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(155deg, var(--line-hi), var(--line-lo));
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: cover;
+  mask-size: cover;
+}
+.contour-raster[data-mask='luminance'] {
+  mask-mode: luminance;
+}
+/* Index contours in provided SVGs (class added by src/lib/svg.ts) */
+.contour .is-index {
+  stroke-width: var(--contour-w-index);
+}
