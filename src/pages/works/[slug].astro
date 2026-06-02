@@ -1,0 +1,314 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BiLabel from '../../components/BiLabel.astro';
+import ContourAuto from '../../components/ContourAuto.astro';
+import WorksGrid from '../../components/WorksGrid.astro';
+import Translatable from '../../components/Translatable.astro';
+import { getProjects, mediaSrc } from '../../lib/content.ts';
+import { withBase } from '../../lib/paths.ts';
+import { formatLat, formatLon, formatMonth, pad2 } from '../../lib/format.ts';
+import { SKILLS } from '../../data/skills.ts';
+import { SITE } from '../../data/site.ts';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    // "other works", next three, wrapping around
+    props: {
+      project,
+      others: [1, 2, 3].map((k) => projects[(i + k) % projects.length]!).filter((p) => p.id !== project.id),
+    },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  others: CollectionEntry<'projects'>[];
+}
+const { project, others } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+const file = data.contours ?? (data.contourSource ? project.id : undefined);
+const people = [{ name: SITE.name, role: data.role }, ...data.team];
+---
+
+<BaseLayout title={data.title} description={data.summary} current="works">
+  <article class="page detail">
+    <p class="detail__back mono">
+      <a href={withBase('works/')}>
+        <BiLabel label="back" />
+      </a>
+    </p>
+
+    <header class="detail__head">
+      <p class="detail__code mono">
+        ▲ {data.code}
+        {pad2(data.index)}
+        {
+          data.wip && (
+            <span class="wip">
+              {' '}
+              · <BiLabel label="in_progress" />
+            </span>
+          )
+        }
+      </p>
+      <h1>{data.title}</h1>
+      {
+        data.titleVi && (
+          <p class="detail__title-vi" lang="vi">
+            {data.titleVi}
+          </p>
+        )
+      }
+      {
+        data.summaryVi ? (
+          <Translatable class="detail__summary" en={data.summary} vi={data.summaryVi} />
+        ) : (
+          <p class="detail__summary">{data.summary}</p>
+        )
+      }
+    </header>
+
+    <div class="detail__map">
+      <ContourAuto
+        file={file}
+        variant="full"
+        mask={data.contoursMask}
+        seed={project.id}
+        width={960}
+        height={400}
+        levels={18}
+        peak
+      />
+    </div>
+
+    <dl class="facts">
+      <div>
+        <dt>
+          <BiLabel label="date" />
+        </dt>
+        <dd>{formatMonth(data.date)}</dd>
+      </div>
+      <div>
+        <dt>
+          <BiLabel label="team" />
+        </dt>
+        <dd>
+          <ul class="plain">
+            {
+              people.map((p) => (
+                <li>
+                  {p.name}
+                  {p.role && <span class="muted">{`, ${p.role}`}</span>}
+                </li>
+              ))
+            }
+          </ul>
+        </dd>
+      </div>
+      {
+        data.client && (
+          <div>
+            <dt>
+              <BiLabel label="client" />
+            </dt>
+            <dd>{data.client}</dd>
+          </div>
+        )
+      }
+      <div>
+        <dt>
+          <BiLabel label="coordinates" />
+        </dt>
+        <dd class="mono">
+          {formatLat(data.lat)}
+          <br />
+          {formatLon(data.lon)}
+        </dd>
+      </div>
+      {
+        data.skills.length > 0 && (
+          <div>
+            <dt>
+              <BiLabel label="skills" />
+            </dt>
+            <dd>
+              <ul class="plain">
+                {data.skills.map((s) => (
+                  <li>
+                    <a href={withBase(`categories/${s}/`)}>{SKILLS[s].en}</a>
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        )
+      }
+      {
+        data.keywords.length > 0 && (
+          <div>
+            <dt>
+              <BiLabel label="keywords" />
+            </dt>
+            <dd>{data.keywords.join(', ')}</dd>
+          </div>
+        )
+      }
+      {
+        data.links.length > 0 && (
+          <div>
+            <dt>
+              <BiLabel label="links" />
+            </dt>
+            <dd>
+              <ul class="plain">
+                {data.links.map((l) => (
+                  <li>
+                    <a href={l.href} rel="noopener">
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        )
+      }
+    </dl>
+
+    <div class="detail__body">
+      <Content />
+    </div>
+
+    {
+      data.media.length > 0 && (
+        <section class="gallery" aria-labelledby="gallery-title">
+          <h2 id="gallery-title">
+            <BiLabel label="gallery" />
+          </h2>
+          <ol role="list">
+            {data.media.map((m, i) => (
+              <li>
+                <figure>
+                  <img
+                    src={mediaSrc(m.src)}
+                    alt={m.alt || `${data.title}, figure ${i + 1}`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption class="mono">{pad2(i + 1)}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
+  </article>
+
+  {
+    others.length > 0 && (
+      <section class="page others" aria-labelledby="others-title">
+        <h2 id="others-title">
+          <BiLabel label="other_works" />
+        </h2>
+        <WorksGrid projects={others} headingLevel={3} />
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .detail {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: var(--space-6) 0;
+  }
+  .detail__back,
+  .detail__code {
+    font-size: var(--step--1);
+  }
+  .detail__head {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .detail__head h1 {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: var(--step-4);
+    letter-spacing: var(--display-tracking);
+    max-width: 24ch;
+  }
+  .detail__title-vi {
+    font-size: var(--step-1);
+  }
+  .detail__summary {
+    max-width: var(--measure);
+    font-size: var(--step-1);
+    line-height: 1.45;
+  }
+  .detail__map {
+    aspect-ratio: 12 / 5;
+    border: var(--hairline) solid var(--tile-frame);
+    overflow: hidden;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: var(--space-4) var(--space-5);
+    margin: 0;
+  }
+  .facts > div {
+    border-block-start: var(--hairline) solid var(--rule);
+    padding-block-start: var(--space-2);
+  }
+  .facts dd {
+    margin: var(--space-1) 0 0;
+  }
+  .plain {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .muted {
+    font-size: var(--step--1);
+  }
+  .detail__body {
+    max-width: var(--measure);
+  }
+  .detail__body :global(p + p) {
+    margin-block-start: var(--space-3);
+  }
+  .gallery h2,
+  .others h2 {
+    --bilabel-size: var(--step--1);
+    margin-block-end: var(--space-4);
+  }
+  .gallery ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .gallery figure {
+    display: grid;
+    gap: var(--space-1);
+    margin: 0;
+  }
+  .gallery img {
+    width: 100%;
+    height: auto;
+    border: var(--hairline) solid var(--rule);
+  }
+  .gallery figcaption {
+    font-size: var(--step--2);
+  }
+  .others {
+    padding-block-start: var(--space-7);
+  }
+</style>
