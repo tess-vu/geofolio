@@ -2,8 +2,28 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BiLabel from '../components/BiLabel.astro';
 import ContourAuto from '../components/ContourAuto.astro';
+import WorksGrid from '../components/WorksGrid.astro';
+import { getProjects } from '../lib/content.ts';
 import { withBase } from '../lib/paths.ts';
 import { SITE } from '../data/site.ts';
+
+const featuredIds = [
+  'hot-hem',
+  'cloud-cama',
+  'climate-ci',
+  'za-pharmacy',
+  'intimacity',
+  'bikeshare-equity',
+  'dl-eo',
+  'eviction-warning',
+];
+
+const projectsById = new Map((await getProjects()).map((project) => [project.id, project]));
+const recent = featuredIds.map((id) => {
+  const project = projectsById.get(id);
+  if (!project) throw new Error(`Featured project not found: ${id}`);
+  return project;
+});
 ---
 
 <BaseLayout title={SITE.name} current="home">
@@ -28,6 +48,13 @@ import { SITE } from '../data/site.ts';
         <a href={withBase('works/')}>See All Works</a>
       </p>
     </div>
+  </section>
+
+  <section class="page recent" aria-labelledby="recent-title">
+    <h2 id="recent-title">
+      <BiLabel label="featured_works" />
+    </h2>
+    <WorksGrid projects={recent} headingLevel={3} />
   </section>
 </BaseLayout>
 
@@ -69,5 +96,12 @@ import { SITE } from '../data/site.ts';
   .hero__cta a {
     font-family: var(--font-mono);
     font-size: var(--step--1);
+  }
+  .recent {
+    padding-block: var(--space-7) 0;
+  }
+  .recent h2 {
+    --bilabel-size: var(--step--1);
+    margin-block-end: var(--space-4);
   }
 </style>
