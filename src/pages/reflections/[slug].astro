@@ -1,0 +1,200 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BiLabel from '../../components/BiLabel.astro';
+import { getReflections, mediaSrc } from '../../lib/content.ts';
+import { withBase } from '../../lib/paths.ts';
+import { formatMonth } from '../../lib/format.ts';
+
+export async function getStaticPaths() {
+  const reflections = await getReflections();
+  return reflections.map((reflection) => ({ params: { slug: reflection.id }, props: { reflection } }));
+}
+
+interface Props {
+  reflection: CollectionEntry<'reflections'>;
+}
+const { reflection } = Astro.props;
+const { data } = reflection;
+const { Content } = await render(reflection);
+if (data.link && !data.source) {
+  throw new Error(`Reflection "${reflection.id}" has a link but no source`);
+}
+---
+
+<BaseLayout title={data.title} description={`${data.title} by ${data.author}`} current="reflections">
+  <article class="page reading">
+    <p class="mono back">
+      <a href={withBase('reflections/')}>
+        <BiLabel label="back_reflections" />
+      </a>
+    </p>
+    <header class="reading__head">
+      {data.cover && <img class="cover" src={mediaSrc(data.cover)} alt="" decoding="async" />}
+      <div>
+        <h1>{data.title}</h1>
+        <dl>
+          <div>
+            <dt>
+              <BiLabel label="category" />
+            </dt>
+            <dd>{data.category}</dd>
+          </div>
+          <div>
+            <dt>
+              <BiLabel label="author" />
+            </dt>
+            <dd>{data.author}</dd>
+          </div>
+          {
+            data.finished && (
+              <div>
+                <dt>
+                  <BiLabel label="finished" />
+                </dt>
+                <dd class="mono">{formatMonth(data.finished)}</dd>
+              </div>
+            )
+          }
+          {
+            data.link && (
+              <div>
+                <dt>
+                  <BiLabel label="links" />
+                </dt>
+                <dd>
+                  <a href={data.link} rel="noopener">
+                    {data.source}
+                  </a>
+                </dd>
+              </div>
+            )
+          }
+          {
+            data.pdf && (
+              <div>
+                <dt>
+                  <BiLabel label="pdf" />
+                </dt>
+                <dd>
+                  <a class="download-link" href={mediaSrc(data.pdf)} download>
+                    <BiLabel label="download_pdf" />
+                  </a>
+                </dd>
+              </div>
+            )
+          }
+        </dl>
+      </div>
+    </header>
+    <div class="reading__body">
+      <Content />
+    </div>
+    {
+      data.media.length > 0 && (
+        <div class="reading__media">
+          {data.media.map((m, i) => (
+            <img src={mediaSrc(m.src)} alt={m.alt || `${data.title}, image ${i + 1}`} loading="lazy" decoding="async" />
+          ))}
+        </div>
+      )
+    }
+  </article>
+</BaseLayout>
+
+<style>
+  .reading {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: var(--space-6) 0;
+  }
+  .back {
+    font-size: var(--step--1);
+  }
+  .reading__head {
+    display: grid;
+    grid-template-columns: minmax(6rem, 10rem) 1fr;
+    gap: var(--space-5);
+    align-items: start;
+  }
+  .cover {
+    width: 100%;
+    border: var(--hairline) solid var(--rule);
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: var(--step-3);
+    letter-spacing: var(--display-tracking);
+    margin-block-end: var(--space-4);
+  }
+  dl {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+  }
+  dd {
+    margin: 0;
+  }
+  .reading__body {
+    max-width: var(--measure);
+  }
+  .reading__body :global(h2) {
+    font-size: var(--step-1);
+    margin-block: var(--space-5) var(--space-2);
+  }
+  .reading__body :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin-block-end: var(--space-5);
+  }
+  .reading__body :global(th),
+  .reading__body :global(td) {
+    padding: var(--space-2) var(--space-3);
+    text-align: start;
+  }
+  .reading__body :global(thead th:not(:last-child)) {
+    background-image: var(--foil), linear-gradient(var(--ink), var(--ink));
+    background-repeat: no-repeat;
+    background-size:
+      100% 2px,
+      1px 100%;
+    background-position:
+      left bottom,
+      right center;
+  }
+  .reading__body :global(thead th:last-child) {
+    background-image: var(--foil);
+    background-repeat: no-repeat;
+    background-size: 100% 2px;
+    background-position: left bottom;
+  }
+  .reading__body :global(tbody td:not(:last-child)) {
+    border-inline-end: var(--hairline) solid var(--ink);
+  }
+  .reading__body :global(tbody tr:not(:last-child)) {
+    border-block-end: var(--hairline) solid var(--ink);
+  }
+  :global(:root[data-theme='daylight']) .reading__body :global(a),
+  :global(:root[data-theme='daylight']) .reading__head a.download-link {
+    color: var(--active-mark);
+  }
+  .reading__media {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: var(--space-4);
+  }
+  .reading__media img {
+    width: 100%;
+    height: auto;
+    border: var(--hairline) solid var(--rule);
+  }
+  @media (max-width: 30rem) {
+    .reading__head {
+      grid-template-columns: 1fr;
+    }
+    .cover {
+      max-width: 10rem;
+    }
+  }
+</style>
