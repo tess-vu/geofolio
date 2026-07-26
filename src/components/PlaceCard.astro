@@ -1,0 +1,23 @@
+---
+import Tile from './Tile.astro';
+import ContourAuto from './ContourAuto.astro';
+import type { Place } from '../data/places.ts';
+
+interface Props {
+  place: Place;
+  headingLevel?: 2 | 3;
+}
+const { place, headingLevel = 3 } = Astro.props;
+---
+
+<Tile
+  code={place.code}
+  title={place.name}
+  titleVi={place.nameVi}
+  subtitle={place.region}
+  lat={place.lat}
+  lon={place.lon}
+  headingLevel={headingLevel}
+>
+  <ContourAuto slot="map" file={place.id} variant="thumb" seed={place.id} width={320} height={200} />
+</Tile>

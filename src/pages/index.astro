@@ -2,10 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BiLabel from '../components/BiLabel.astro';
 import ContourAuto from '../components/ContourAuto.astro';
+import Graticule from '../components/Graticule.astro';
 import WorksGrid from '../components/WorksGrid.astro';
+import Translatable from '../components/Translatable.astro';
 import { getProjects } from '../lib/content.ts';
 import { withBase } from '../lib/paths.ts';
 import { SITE } from '../data/site.ts';
+import { ABOUT } from '../data/about.ts';
 
 const featuredIds = [
   'hot-hem',
@@ -28,6 +31,7 @@ const recent = featuredIds.map((id) => {
 
 <BaseLayout title={SITE.name} current="home">
   <section class="hero" aria-labelledby="hero-title">
+    <Graticule seed="home" />
     <div class="hero__contours" aria-hidden="true">
       <ContourAuto
         file={SITE.heroContour}
@@ -44,6 +48,7 @@ const recent = featuredIds.map((id) => {
         {SITE.name}
       </h1>
       <BiLabel label="role_title" layout="stacked" class="hero__role" />
+      <Translatable class="hero__lede" en={ABOUT.lede} vi={ABOUT.ledeVi} />
       <p class="hero__cta">
         <a href={withBase('works/')}>See All Works</a>
       </p>
@@ -76,6 +81,10 @@ const recent = featuredIds.map((id) => {
     -webkit-mask-image: linear-gradient(100deg, transparent 0 18%, #000 62%);
     mask-image: linear-gradient(100deg, transparent 0 18%, #000 62%);
   }
+  .hero :global(.graticule) {
+    z-index: -2;
+    --graticule-opacity: 0.45;
+  }
   .hero__inner {
     display: grid;
     justify-items: start;
@@ -92,6 +101,11 @@ const recent = featuredIds.map((id) => {
   }
   .hero__role {
     --bilabel-size: var(--step-0);
+  }
+  .hero :global(.hero__lede) {
+    max-width: 34ch;
+    font-size: var(--step-1);
+    line-height: 1.4;
   }
   .hero__cta a {
     font-family: var(--font-mono);

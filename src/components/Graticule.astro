@@ -1,0 +1,39 @@
+---
+/** survey-crosshair field (varied "+" sizes), built once as an SVG mask so it takes theme colors */
+import { graticuleTile } from '../lib/contours.ts';
+
+interface Props {
+  seed?: string;
+  step?: number;
+  class?: string;
+}
+const { seed = 'site', step = 40, class: className } = Astro.props;
+const svg = graticuleTile(seed, step);
+const uri = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+const size = step * 8;
+---
+
+<div
+  class:list={['graticule', className]}
+  style={`-webkit-mask-image:${uri};mask-image:${uri};--gr-size:${size}px`}
+  aria-hidden="true"
+>
+</div>
+
+<style>
+  .graticule {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: var(--graticule-color, var(--line-lo));
+    opacity: var(--graticule-opacity, 0.55);
+    -webkit-mask-size: var(--gr-size);
+    mask-size: var(--gr-size);
+    -webkit-mask-repeat: repeat;
+    mask-repeat: repeat;
+  }
+  :global([data-theme='uv']) .graticule {
+    background: var(--accent);
+    opacity: 0.7;
+  }
+</style>

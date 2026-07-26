@@ -2,14 +2,21 @@
 /**
  * Design-system test bench (noindex)
  */
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BiLabel from '../components/BiLabel.astro';
+import Cross from '../components/Cross.astro';
 import Contour from '../components/Contour.astro';
 import ContourAsset from '../components/ContourAsset.astro';
+import Graticule from '../components/Graticule.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import PlaceCard from '../components/PlaceCard.astro';
+import { PLACES } from '../data/places.ts';
 import { FONT_DEFAULTS, FONT_GROUPS } from '../data/fonts.ts';
 import { PALETTES, DEFAULTS, contrastTable } from '../styles/palettes.ts';
 
 const table = contrastTable();
+const projects = (await getCollection('projects')).sort((a, b) => b.data.index - a.data.index).slice(0, 3);
 const roles = [
   '--paper',
   '--paper-pure',
@@ -299,6 +306,16 @@ const fmt = (n: number) => n.toFixed(2);
       </div>
     </section>
 
+    <section aria-labelledby="gr-title">
+      <h2 id="gr-title">Crosshairs and Graticule</h2>
+      <div class="crosses">
+        {[3, 5, 7, 9, 11, 15, 21].map((s) => <Cross size={s} />)}
+      </div>
+      <div class="graticule-demo">
+        <Graticule seed="style" />
+      </div>
+    </section>
+
     <section aria-labelledby="co-title">
       <h2 id="co-title">Contours</h2>
       <div class="contours-grid">
@@ -327,6 +344,26 @@ const fmt = (n: number) => n.toFixed(2);
           <figcaption class="mono">provided PNG, alpha mask</figcaption>
         </figure>
       </div>
+    </section>
+
+    <section aria-labelledby="pc-title">
+      <h2 id="pc-title">Project Cards</h2>
+      <ul class="tile-grid" role="list">
+        {
+          projects.map((p) => (
+            <li>
+              <ProjectCard project={p} headingLevel={3} />
+            </li>
+          ))
+        }
+        <li>
+          <PlaceCard place={PLACES[0]!} />
+        </li>
+      </ul>
+      <p class="hint">
+        The last tile is a place card (no link, no motion). Tiles fall back to generated contours until{' '}
+        <code>npm run contours</code> has produced their crops.
+      </p>
     </section>
   </div>
 </BaseLayout>
@@ -619,6 +656,17 @@ const fmt = (n: number) => n.toFixed(2);
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
     gap: var(--space-4);
+  }
+  .crosses {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+  .graticule-demo {
+    position: relative;
+    height: 10rem;
+    margin-block-start: var(--space-4);
+    border: var(--hairline) solid var(--rule);
   }
 
   .contours-grid {

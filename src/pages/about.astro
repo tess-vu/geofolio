@@ -1,0 +1,242 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BiLabel from '../components/BiLabel.astro';
+import PlaceCard from '../components/PlaceCard.astro';
+import Translatable from '../components/Translatable.astro';
+import { ABOUT, type ActiveLedgerEntry } from '../data/about.ts';
+import { PLACES } from '../data/places.ts';
+import { SITE } from '../data/site.ts';
+import { LABELS, type LabelKey } from '../i18n/labels.ts';
+
+const sections: { id: string; label: LabelKey }[] = [
+  { id: 'about', label: 'about' },
+  { id: 'professional', label: 'professional' },
+  { id: 'education', label: 'education' },
+  { id: 'volunteering', label: 'volunteering' },
+  { id: 'leadership', label: 'leadership' },
+  { id: 'places', label: 'places' },
+];
+// rendered in this order, `marked` ledgers reserve gutter for active triangle
+const ledgers: { id: string; hId: string; label: LabelKey; marked: boolean; entries: ActiveLedgerEntry[] }[] = [
+  { id: 'professional', hId: 'pro-h', label: 'professional', marked: true, entries: ABOUT.professional },
+  { id: 'education', hId: 'edu-h', label: 'education', marked: false, entries: ABOUT.education },
+  { id: 'volunteering', hId: 'vol-h', label: 'volunteering', marked: true, entries: ABOUT.volunteering },
+  { id: 'leadership', hId: 'lead-h', label: 'leadership', marked: false, entries: ABOUT.leadership },
+];
+const activeText = `${LABELS.active.en} / ${LABELS.active.vi}`;
+const paragraphs = ABOUT.paragraphs.map((en, i) => {
+  const vi = ABOUT.paragraphsVi[i];
+  if (!vi) throw new Error(`ABOUT.paragraphsVi[${i}] is missing; it must match paragraphs one-to-one`);
+  return { en, vi };
+});
+const places = PLACES.filter((p) => p.about);
+---
+
+<BaseLayout title="About" current="about">
+  <div class="page about">
+    <nav class="subnav" aria-label="On this page">
+      <ul role="list">
+        {
+          sections.map((s) => (
+            <li>
+              <a href={`#${s.id}`}>
+                <BiLabel label={s.label} />
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a href="#contact">
+            <BiLabel label="contact" />
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="about__main">
+      <header class="about__head">
+        <h1>{SITE.name}</h1>
+        <Translatable class="lede" en={ABOUT.lede} vi={ABOUT.ledeVi} />
+      </header>
+
+      <section id="about" aria-labelledby="about-h" tabindex="-1">
+        <h2 id="about-h">
+          <BiLabel label="about" />
+        </h2>
+        <div class="prose">
+          {paragraphs.map((p) => <Translatable en={p.en} vi={p.vi} />)}
+        </div>
+      </section>
+
+      <div class="current-key">
+        <span class="current-key__mark" aria-hidden="true"></span>
+        <BiLabel label="active" />
+      </div>
+
+      {
+        ledgers.map((s) => (
+          <section id={s.id} aria-labelledby={s.hId} tabindex="-1">
+            <h2 id={s.hId}>
+              <BiLabel label={s.label} />
+            </h2>
+            <dl class:list={['ledger', { 'ledger--marked': s.marked }]}>
+              {s.entries.map((e) => (
+                <div data-active={e.active ? '' : undefined}>
+                  <dt>
+                    {e.active && (
+                      <span class="active-mark" title={activeText}>
+                        <span class="visually-hidden">{activeText}: </span>
+                      </span>
+                    )}
+                    {e.org}
+                  </dt>
+                  <dd>{e.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        ))
+      }
+
+      <section id="places" aria-labelledby="places-h" tabindex="-1">
+        <h2 id="places-h">
+          <BiLabel label="places" />
+        </h2>
+        <ul class="tile-grid" role="list">
+          {
+            places.map((p) => (
+              <li>
+                <PlaceCard place={p} />
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: minmax(9rem, 12rem) 1fr;
+    gap: var(--space-6);
+    padding-block: var(--space-7) 0;
+  }
+  .subnav ul {
+    position: sticky;
+    top: var(--space-4);
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .subnav a {
+    color: var(--ink);
+    text-decoration: none;
+    --bilabel-size: var(--step--1);
+  }
+  .subnav a:hover {
+    text-decoration: underline;
+  }
+  .about__main {
+    display: grid;
+    gap: var(--space-7);
+    min-width: 0;
+  }
+  .about__head h1 {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: var(--step-4);
+    letter-spacing: var(--display-tracking);
+  }
+  .about__head :global(.lede) {
+    max-width: 30ch;
+    margin-block-start: var(--space-3);
+    font-size: var(--step-2);
+    line-height: 1.3;
+  }
+  section:focus {
+    outline: none;
+  }
+  h2 {
+    --bilabel-size: var(--step--1);
+    margin-block-end: var(--space-4);
+    padding-block-end: var(--space-2);
+    border-block-end: var(--hairline) solid var(--rule-strong);
+  }
+  .prose {
+    max-width: var(--measure);
+    display: grid;
+    gap: var(--space-3);
+  }
+  .ledger {
+    display: grid;
+    margin: 0;
+  }
+  .ledger > div {
+    display: grid;
+    grid-template-columns: minmax(12rem, 1fr) 2fr;
+    gap: var(--space-1) var(--space-5);
+    padding-block: var(--space-3);
+    border-block-end: var(--hairline) solid var(--rule);
+  }
+  .ledger dt {
+    font-weight: 600;
+  }
+  .ledger dd {
+    margin: 0;
+  }
+  /* ledgers w/ active flag: org names hang past fixed gutter so triangle sits outside text column */
+  .ledger--marked > div[data-active] dt {
+    position: relative;
+    padding-inline-start: 2rem;
+  }
+  .active-mark {
+    position: absolute;
+    inset-inline-start: 0;
+    top: calc(var(--lh-body) * 0.5em);
+    width: 1rem;
+    height: 0.9rem;
+    translate: 0 -50%;
+    background: var(--active-mark);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+  @media (forced-colors: active) {
+    .active-mark {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+  }
+  .current-key {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-block-start: var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    --bilabel-size: var(--step--1);
+  }
+  .current-key__mark {
+    width: 1rem;
+    height: 0.9rem;
+    flex: none;
+    background: var(--active-mark);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+  @media (max-width: 48rem) {
+    .about {
+      grid-template-columns: 1fr;
+    }
+    .subnav ul {
+      position: static;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2) var(--space-4);
+    }
+    .ledger > div {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
