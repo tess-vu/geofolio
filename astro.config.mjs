@@ -13,4 +13,11 @@ export default defineConfig({
   build: {
     format: 'directory',
   },
+  // Old URLs, layout variants collapsed into one tile grid
+  redirects: {
+    '/works/grid': '/works',
+    '/works/list': '/works',
+    '/categories/[slug]/grid': '/categories/[slug]',
+    '/categories/[slug]/list': '/categories/[slug]',
+  },
 });
