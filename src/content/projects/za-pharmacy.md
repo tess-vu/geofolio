@@ -6,6 +6,7 @@ date: "2025-01"
 lat: -26.2041
 lon: 28.0473
 summary: "Cloud geodatabase, pycnophylactic population downscaling, and dual-metric network accessibility pipeline evaluating pharmaceutical access across South Africa under the National Health Insurance Act."
+summaryVi: "Dự án đánh giá khả năng tiếp cận thuốc ở Nam Phi trong khuôn khổ Đạo luật Bảo hiểm Y tế Quốc gia. Dự án sử dụng cơ sở dữ liệu địa lý trên nền tảng đám mây và phương pháp nội suy (pycnophylactic interpolation) để ước tính dân số cho từng khu vực nhỏ mà vẫn giữ nguyên tổng số dân của vùng gốc. Quy trình phân tích dùng hai chỉ số để đo khả năng tiếp cận theo mạng lưới giao thông."
 ---
 
 South Africa's healthcare system is divided by a stark structural imbalance where public and private medicine funding is split roughly 50/50, yet the public system serves over 80% of the population while private pharmacies serve the remaining 20%. The National Health Insurance (NHI) Act of 2024 establishes a public fund to subsidize care and allow citizens to obtain prescribed medications at private pharmacies in an effort to alleviate this divide. However, funding mechanisms alone cannot overcome the enduring physical geography of the Group Areas Act of 1950 and apartheid-era spatial planning, which segregated Black African, Coloured, and Indian populations into peripheral townships and former homelands far from commercial infrastructure.

@@ -7,6 +7,7 @@ lat: 39.953676698751416
 lon: -75.19877431476016
 contourSource: philadelphia
 summary: "An automated valuation model leveraging hedonic OLS regression, spatial feature engineering, and demographic data to predict residential property prices and identify assessment inequities in Philadelphia."
+summaryVi: "Mô hình định giá tự động dùng hồi quy hedonic theo phương pháp bình phương tối thiểu thông thường (OLS) để dự báo giá nhà và phát hiện những điểm thiếu công bằng trong việc thẩm định giá ở Philadelphia. Mô hình sử dụng thông tin nhân khẩu học cùng các biến được xây dựng từ dữ liệu không gian."
 media:
   - { src: "https://framerusercontent.com/images/T1YqzWv9cuhFpiSEChDCNU870.png", alt: "" }
   - { src: "https://framerusercontent.com/images/U0cO5KOZBudUHo2b3o3WSTxJ16Q.png", alt: "" }

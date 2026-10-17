@@ -7,6 +7,7 @@ lat: 40.7128
 lon: -74.006
 contourSource: nyc
 summary: "Analyzing how environmental, socioeconomic, and urban morphology factors influence 311 quality of life complaints under extreme heat versus normal heat conditions using Random Forest and SHAP."
+summaryVi: "Nghiên cứu dùng Random Forest và SHAP để phân tích những phản ánh về chất lượng cuộc sống mà người dân gửi qua hệ thống 311. Khi trời nóng gay gắt, ảnh hưởng của các yếu tố môi trường, kinh tế, xã hội và hình thái đô thị đến những phản ánh này thay đổi ra sao so với những ngày nóng bình thường?"
 media:
   - { src: "https://framerusercontent.com/images/SG0Kj4rhUdKQ5VKfIYxd3Bl6oQc.png", alt: "" }
   - { src: "https://framerusercontent.com/images/3x9VD5BGH3jo40ZCMoePE0s0l50.png", alt: "" }

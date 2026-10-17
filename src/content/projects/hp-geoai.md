@@ -6,6 +6,7 @@ date: "2025-08"
 lat: 39.953676698751416
 lon: -75.19877431476016
 summary: "Applied GeoAI workflows across GPU parallel programming in CUDA, deep convolutional networks, Mask R-CNN instance segmentation, and statewide hydrological terrain modeling."
+summaryVi: "Dự án triển khai nhiều quy trình GeoAI, từ lập trình song song trên GPU bằng CUDA đến xây dựng mạng nơ-ron tích chập sâu. Các ứng dụng còn bao gồm phân đoạn từng đối tượng trong ảnh bằng Mask R-CNN và mô hình hóa địa hình phục vụ phân tích thủy văn trên phạm vi toàn bang."
 media:
   - { src: "https://framerusercontent.com/images/bRyELeRLtFUZ5eagQCsj2vxAB34.png", alt: "" }
   - { src: "https://framerusercontent.com/images/BgRp9W1P3tz4Bp6LTNqaC85F0M.png", alt: "" }

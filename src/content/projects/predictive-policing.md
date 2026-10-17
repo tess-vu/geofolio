@@ -7,6 +7,7 @@ lat: 41.886430472494595
 lon: -87.6376645253998
 contourSource: chicago
 summary: "A spatial predictive policing model designed to forecast forced entry burglaries in Chicago using built environment features and 311 infrastructure complaints to guide equitable municipal resource allocation."
+summaryVi: "Mô hình dự báo tội phạm theo không gian được thiết kế để giúp cảnh sát Chicago xác định những nơi dễ xảy ra các vụ đột nhập trộm cắp bằng thủ đoạn cạy cửa, phá khóa. Dữ liệu đầu vào gồm đặc điểm của môi trường xây dựng và những phản ánh về hạ tầng gửi qua hệ thống 311. Mục tiêu là giúp thành phố phân bổ nguồn lực công bằng hơn."
 media:
   - { src: "https://framerusercontent.com/images/9QOWbJDD2lU3NscwDYiODCjZtV8.png", alt: "" }
   - { src: "https://framerusercontent.com/images/iiyTvxYNaChJJ9XBCHFjcqlev4Y.png", alt: "" }

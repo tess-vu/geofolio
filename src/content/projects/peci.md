@@ -7,6 +7,7 @@ lat: 39.93251101920102
 lon: -75.21209421519835
 contourSource: philadelphia
 summary: "Source-to-tap environmental monitoring and spatial analysis tracking PFAS, microplastics, and toxic elements across 14 Philadelphia tributaries and 28 built-environment drinking water sites."
+summaryVi: "Dự án kết hợp quan trắc môi trường với phân tích không gian để theo dõi PFAS, vi nhựa và các nguyên tố độc hại trong nước từ nguồn đến vòi. Phạm vi khảo sát gồm 14 phụ lưu và 28 điểm lấy nước uống tại các công trình đô thị ở Philadelphia."
 media:
   - { src: "https://framerusercontent.com/images/ExStXrh9oAvsVQdgFUHbAwhvQks.png", alt: "" }
   - { src: "https://framerusercontent.com/images/kokEHTjBMtkI3w85vwDKDIPs20M.png", alt: "" }

@@ -1,5 +1,6 @@
 ---
 title: "Optimization for Suffering: The Hottest Route Available"
+titleVi: "Tối Ưu Hóa Cái Khổ: Tìm Tuyến Đường Nóng Nhất"
 code: HCM
 index: 15
 date: "2025-12"
@@ -7,6 +8,7 @@ lat: 10.8106
 lon: 106.7091
 contourSource: hcmc
 summary: "A GeoAI pipeline integrating computer vision and remote sensing to predict micro-scale Land Surface Temperature (LST) and identify the hottest pedestrian routes in Ho Chi Minh City, highlighting systemic infrastructural deficits."
+summaryVi: "Quy trình GeoAI kết hợp thị giác máy tính với viễn thám để dự đoán nhiệt độ bề mặt đất (LST) cho từng khu vực nhỏ ở Thành phố Hồ Chí Minh. Qua việc xác định những tuyến đường đi bộ nóng nhất, nghiên cứu làm rõ những thiếu hụt mang tính hệ thống trong hạ tầng đô thị."
 media:
   - { src: "https://framerusercontent.com/images/shT0JQeB3Wqn3ayxlVp1RdCwXrU.png", alt: "" }
   - { src: "https://framerusercontent.com/images/dKoxf8fm6M8MPfw6Bw58liM9fY.png", alt: "" }

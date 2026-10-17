@@ -7,6 +7,7 @@ lat: 39.953676698751416
 lon: -75.19877431476016
 contourSource: philadelphia
 summary: "Discrete predictive modeling and full-stack triage platform for eviction risk assessment to equitably direct municipal housing aid."
+summaryVi: "Nền tảng full-stack dùng mô hình dự báo rời rạc để đánh giá nguy cơ người thuê nhà bị buộc phải dọn đi. Dựa trên mức độ rủi ro, hệ thống xếp thứ tự ưu tiên cho từng trường hợp để giúp thành phố phân bổ nguồn hỗ trợ nhà ở một cách công bằng."
 media:
   - { src: "https://framerusercontent.com/images/Smu28xfxBA2PdPIuDSm5a7WibbM.png", alt: "" }
   - { src: "https://framerusercontent.com/images/6MYdmV3Iy7EmPx8ga7ygAK0k.png", alt: "" }
