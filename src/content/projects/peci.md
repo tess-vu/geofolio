@@ -3,11 +3,22 @@ title: "Philadelphia Emerging Contaminants Initiative (PECI): Source-to-Tap Spat
 code: PHL
 index: 5
 date: "2025-08"
+role: "Community Fellow, Environmental Researcher, Wet Lab Assistant"
+team:
+  - { name: "Victoria Valdivia", role: "Community Fellow, Environmental Researcher, Wet Lab Assistant" }
+  - { name: "Prajwal Poonacha", role: "Community Fellow, Environmental Researcher, Wet Lab Assistant" }
+  - { name: "Pawan Khanal", role: "Community Fellow, Environmental Researcher, Wet Lab Assistant" }
+client: "Philly Emerging Contaminants Initiative (PECI)"
+skills: [html-css-javascript, python, r, computer-vision]
+keywords: ["Empirical Study", "Environmental Sampling", "Primary Data", "Wet Lab", "ArcGIS StoryMaps", "Environmental Justice", "Fluorescence Microscopy", "ICP-MS", "ImageJ", "LC-MS/MS", "Microplastics", "Moran's I", "PFAS", "Social Vulnerability Index", "Spatial Autocorrelation", "Water Quality"]
+links:
+  - { label: "Project site", href: "https://tess-vu.github.io/peci-folio/" }
 lat: 39.93251101920102
 lon: -75.21209421519835
 contourSource: philadelphia
 summary: "Source-to-tap environmental monitoring and spatial analysis tracking PFAS, microplastics, and toxic elements across 14 Philadelphia tributaries and 28 built-environment drinking water sites."
 summaryVi: "Dự án kết hợp quan trắc môi trường với phân tích không gian để theo dõi PFAS, vi nhựa và các nguyên tố độc hại trong nước từ nguồn đến vòi. Phạm vi khảo sát gồm 14 phụ lưu và 28 điểm lấy nước uống tại các công trình đô thị ở Philadelphia."
+cover: "https://framerusercontent.com/images/5CkoUJvFIibMcKYUSXRbT8Pcuw.png"
 media:
   - { src: "https://framerusercontent.com/images/ExStXrh9oAvsVQdgFUHbAwhvQks.png", alt: "" }
   - { src: "https://framerusercontent.com/images/kokEHTjBMtkI3w85vwDKDIPs20M.png", alt: "" }

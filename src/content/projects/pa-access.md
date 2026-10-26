@@ -3,11 +3,17 @@ title: "Spatial Healthcare Equity and Harm Reduction Access in Pennsylvania"
 code: PHL
 index: 2
 date: "2025-08"
+role: "Applied Data Scientist"
+skills: [r]
+keywords: ["Geospatial Visualization", "Health Analytics", "Urban Analytics", "ACS Data", "Distance Matrix", "Harm Reduction", "Public Health", "sf", "Spatial Accessibility", "tidycensus"]
+links:
+  - { label: "GitHub", href: "https://github.com/tess-vu/public-policy-analytics/tree/main/labs/lab-2" }
 lat: 39.953676698751416
 lon: -75.19868576696197
 contourSource: philadelphia
 summary: "An applied spatial analysis evaluating healthcare accessibility for vulnerable populations across Pennsylvania and identifying gaps in harm reduction resource allocation within Philadelphia."
 summaryVi: "Nghiên cứu dùng phân tích không gian để đánh giá mức độ tiếp cận dịch vụ y tế của các nhóm dân cư dễ bị tổn thương trên toàn bang Pennsylvania. Riêng ở Philadelphia, nghiên cứu còn xác định những nơi chưa được phân bổ đủ nguồn lực cho các hoạt động giảm thiểu tác hại."
+cover: "https://framerusercontent.com/images/ifumT19SckZmBcs9aZne4accRKg.png"
 media:
   - { src: "https://framerusercontent.com/images/AiLi497kRD6DmgEmMNH3Kgg1oQ.png", alt: "" }
   - { src: "https://framerusercontent.com/images/QJNRVXkIysFOOAPk5JYRAhvnvSE.png", alt: "" }

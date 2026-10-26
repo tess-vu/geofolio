@@ -3,11 +3,18 @@ title: "Mapping the Flood Tax: FEMA Map Revisions and Racial Wealth Inequality"
 code: PHL
 index: 13
 date: "2026-04"
+role: "Econometrician, Geospatial Researcher"
+skills: [python, r, remote-sensing, machine-learning]
+keywords: ["ACS Data", "Causal Inference", "Climate Adaptation", "Difference-in-Differences", "Environmental Justice", "FEMA NFHL", "Hedonic Price Model", "OLS", "Regression Discontinuity", "Residential Sorting", "SAR Backscatter", "Sentinel-1", "Spatial Econometrics"]
+links:
+  - { label: "GitHub", href: "https://github.com/tess-vu/climate-causal-inference" }
 lat: 39.9526
 lon: -75.1652
 contourSource: philadelphia
 summary: "Causal inference research design and preliminary multi-city empirical analysis combining Spatial Regression Discontinuity, Difference-in-Differences, and Sentinel-1 SAR inundation imagery to estimate whether FEMA flood map revisions act as regressive wealth shocks."
 summaryVi: "Khi FEMA điều chỉnh bản đồ nguy cơ ngập lụt, liệu những hộ có ít tài sản hơn có chịu thiệt hại nặng hơn nếu tính theo tỷ lệ tài sản bị mất? Để ước tính tác động này, nghiên cứu áp dụng thiết kế suy luận nhân quả kết hợp hồi quy gián đoạn theo không gian (Spatial RD) với phương pháp sai phân kép (DiD). Phân tích thực nghiệm sơ bộ tại nhiều thành phố còn sử dụng ảnh radar khẩu độ tổng hợp (SAR) của vệ tinh Sentinel-1 để xác định phạm vi ngập."
+wip: true
+cover: "https://framerusercontent.com/images/LaD9ACeUaAqZ03dWrSAINJViPk.png"
 ---
 
 Climate adaptation policy increasingly relies on information disclosure, such as updated flood hazard maps and mandatory insurance requirements, under the assumption that accurate risk signals guide efficient market pricing. However, empirical studies estimate that U.S. floodplain homes are collectively overvalued by tens to hundreds of billions of dollars because flood risk is systematically under-capitalized, particularly among lower-income and minority homebuyers. When the Federal Emergency Management Agency (FEMA) revises its Flood Insurance Rate Maps (FIRMs) and reclassifies parcels into Special Flood Hazard Areas (SFHAs), triggering both a salient information shock and mandatory flood insurance purchase requirements for federally backed mortgages, who bears the resulting wealth shock?

@@ -3,11 +3,23 @@ title: "Cloud-Native Mass Appraisal (CAMA) Pipeline and Review Platform"
 code: PHL
 index: 14
 date: "2026-04"
+role: "Project Manager, Cloud Data Engineer, Frontend Developer"
+team:
+  - { name: "Alex Stauffer", role: "Data Engineer" }
+  - { name: "Joshua Rigsby", role: "Analytics Engineer" }
+  - { name: "Zhe Fang", role: "Data Scientist" }
+client: "Philadelphia Office of Property Assessment (Case Study)"
+skills: [python, sql, html-css-javascript, machine-learning]
+keywords: ["ApexCharts", "AVM", "BigQuery", "Cloud Functions", "Cloud Run", "Cloud Scheduler", "Cloud Workflows", "Docker", "GDAL", "GeoParquet", "Google Cloud Platform", "Gradient Boosting", "jsPDF", "MapLibre", "MLOps", "PostGIS", "Quantile Regression", "Vector Tiles"]
+links:
+  - { label: "GitHub", href: "https://github.com/Weitzman-MUSA-GeoCloud/s26-team5-cama" }
 lat: 39.9526
 lon: -75.1652
 contourSource: philadelphia
 summary: "Serverless Google Cloud Platform ELT pipeline, BigQuery spatial warehouse, and quantile Gradient Boosting valuation engine predicting market values and 80% confidence intervals across 462,000+ Philadelphia residential properties."
 summaryVi: "Hệ thống dự báo giá trị thị trường và ước tính khoảng tin cậy 80% cho hơn 462.000 bất động sản nhà ở tại Philadelphia. Hệ thống kết hợp quy trình ELT không máy chủ trên Google Cloud Platform, kho dữ liệu không gian trên BigQuery và mô hình định giá dùng Gradient Boosting cho hồi quy phân vị."
+wip: false
+cover: "https://framerusercontent.com/images/LaD9ACeUaAqZ03dWrSAINJViPk.png"
 ---
 
 Municipal property assessment systems frequently rely on static, periodic revaluations that lag behind rapidly shifting neighborhood markets, introducing regressive tax burdens and opaque valuation criteria. This project architects an automated, end-to-end Computer-Assisted Mass Appraisal (CAMA) cloud data pipeline and dual-interface web platform for the City of Philadelphia. Orchestrated entirely on Google Cloud Platform (GCP), the system automates weekly ingestion of municipal property, parcel, and transit datasets, executes spatial feature engineering in BigQuery, trains point and quantile Gradient Boosting models to quantify valuation uncertainty, compiles vector map tiles via Dockerized Cloud Run jobs, and serves interactive dashboards for both tax assessors and property owners.

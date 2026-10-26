@@ -3,11 +3,24 @@ title: "Equitable Mass Appraisal: Spatial Hedonic Modeling for Property Tax Asse
 code: PHL
 index: 1
 date: "2025-10"
+role: "Applied Data Scientist, Researcher"
+team:
+  - { name: "Alex Stauffer" }
+  - { name: "Joshua Rigsby" }
+  - { name: "Jun Luu" }
+  - { name: "Mark Deng" }
+  - { name: "Ming Cao" }
+client: "Philadelphia Office of Property Assessment"
+skills: [r, machine-learning]
+keywords: ["AVM", "Big Data", "Hedonic Price Model", "OLS", "Practical Applications", "Regression", "Urban Analytics", "10-Fold Cross-Validation", "caret", "Econometrics", "Fixed Effects", "Heteroskedasticity", "k-Nearest Neighbors", "Mass Appraisal", "Regressive Taxation", "Spatial Feature Engineering"]
+links:
+  - { label: "GitHub", href: "https://github.com/tess-vu/public-policy-analytics/tree/main/midterm-project" }
 lat: 39.953676698751416
 lon: -75.19877431476016
 contourSource: philadelphia
 summary: "An automated valuation model leveraging hedonic OLS regression, spatial feature engineering, and demographic data to predict residential property prices and identify assessment inequities in Philadelphia."
 summaryVi: "Mô hình định giá tự động dùng hồi quy hedonic theo phương pháp bình phương tối thiểu thông thường (OLS) để dự báo giá nhà và phát hiện những điểm thiếu công bằng trong việc thẩm định giá ở Philadelphia. Mô hình sử dụng thông tin nhân khẩu học cùng các biến được xây dựng từ dữ liệu không gian."
+cover: "https://framerusercontent.com/images/cvodFH9jeqzLedhm322Lo5i66Gc.png"
 media:
   - { src: "https://framerusercontent.com/images/T1YqzWv9cuhFpiSEChDCNU870.png", alt: "" }
   - { src: "https://framerusercontent.com/images/U0cO5KOZBudUHo2b3o3WSTxJ16Q.png", alt: "" }

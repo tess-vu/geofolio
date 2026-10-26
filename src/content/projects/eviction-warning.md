@@ -3,11 +3,22 @@ title: "Eviction Early Warning and Proactive Triage System"
 code: PHL
 index: 7
 date: "2025-12"
+role: "ML Engineer, Full-Stack Developer"
+team:
+  - { name: "Angel Rutherford" }
+  - { name: "Ixchel Ramirez" }
+client: "Philadelphia Office of Homeless Services, Fair Housing Commission"
+skills: [html-css-javascript, machine-learning, python, r]
+keywords: ["Dashboard", "Email Integration", "Fairlearn", "FastAPI", "Lob", "MapLibre", "Negative Binomial", "Pinia", "Poisson", "Practical Applications", "Predictive Modeling", "Risk Assessment", "SendGrid", "Urban Analytics", "Vue.js", "WeasyPrint", "Workflow Improvement", "Algorithmic Fairness", "Civic Tech", "Full-Stack Development", "Housing Justice", "Spatial Econometrics", "Spatial Lag", "spdep", "TypeScript"]
+links:
+  - { label: "Dashboard", href: "https://tess-vu.github.io/eviction-warning/" }
+  - { label: "GitHub", href: "https://github.com/tess-vu/eviction-warning" }
 lat: 39.953676698751416
 lon: -75.19877431476016
 contourSource: philadelphia
 summary: "Discrete predictive modeling and full-stack triage platform for eviction risk assessment to equitably direct municipal housing aid."
 summaryVi: "Nền tảng full-stack dùng mô hình dự báo rời rạc để đánh giá nguy cơ người thuê nhà bị buộc phải dọn đi. Dựa trên mức độ rủi ro, hệ thống xếp thứ tự ưu tiên cho từng trường hợp để giúp thành phố phân bổ nguồn hỗ trợ nhà ở một cách công bằng."
+cover: "https://framerusercontent.com/images/wM7f5TjaW5JsXFhhdiBoEByVs.png"
 media:
   - { src: "https://framerusercontent.com/images/Smu28xfxBA2PdPIuDSm5a7WibbM.png", alt: "" }
   - { src: "https://framerusercontent.com/images/6MYdmV3Iy7EmPx8ga7ygAK0k.png", alt: "" }

@@ -3,10 +3,15 @@ title: "IntimaCity: Mobile Subjective GIS and Affective AR"
 code: PHL
 index: 8
 date: "2026-01"
+role: "App Developer, Researcher"
+skills: [html-css-javascript, python, machine-learning, computer-vision]
+keywords: ["3D Modeling", "Affective Computing", "Android App", "App Development", "AR", "Computer Vision", "Digital Twins", "iOS App", "Mask2Former", "Panoptic Segmentation", "Qualitative Study", "Subjective Segmentation", "Unity Engine", "Ecological Momentary Assessment", "Expo", "Firebase", "GLMM", "HCI", "Hesitation Latency", "Procedural Shaders", "React Native", "Subjective GIS"]
 lat: 39.953676698751416
 lon: -75.19877431476016
 summary: "Mobile Subjective GIS research instrument and AR platform quantifying urban intimacy through affective hesitation latency, decoupled momentary assessment, and Mask2Former semantic segmentation."
 summaryVi: "IntimaCity là công cụ nghiên cứu GIS trên thiết bị di động, đồng thời là nền tảng thực tế tăng cường (AR). IntimaCity đo xem mỗi người cảm thấy gần gũi với từng nơi trong thành phố đến mức nào. Công cụ này ghi nhận thời gian người dùng ngập ngừng khi bày tỏ cảm xúc, tách riêng bước đánh giá tức thời và dùng Mask2Former để phân đoạn ảnh theo ngữ nghĩa."
+wip: true
+cover: "https://framerusercontent.com/images/LaD9ACeUaAqZ03dWrSAINJViPk.png"
 ---
 
 Traditional urban informatics treats built environment as an objective collection of edges and nodes, neglecting how subjective experiences of safety, belonging, and precarity shift across intersecting identities. While conventional methods for mapping urban emotion rely either on expensive biometric hardware (such as EEG or skin conductance sensors) or post-hoc surveys prone to recall bias, **IntimaCity** introduces a mobile Subjective GIS (sGIS) research instrument that turns smartphone interaction behavior itself into an affective sensor. By measuring **Hesitation Latency (Hₗ)**, defined as the milliseconds elapsed between visual capture and spatial categorization, combined with user-defined **Subjective Spatial Segmentation** (`Object`, `Context`, or `Global` focus), the platform captures the divergence between what a city looks like objectively and how it feels subjectively.

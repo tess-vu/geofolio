@@ -3,10 +3,16 @@ title: "High-Performance GeoAI: CUDA Ray-Tracing, Deep Vision, and Terrain Model
 code: PHL
 index: 9
 date: "2025-08"
+role: "AI/ML Engineer"
+skills: [python, machine-learning, c-plus-plus, remote-sensing, computer-vision]
+keywords: ["CNN", "Computer Vision", "CUDA", "DEM", "EfficientNet", "GPU Programming", "HAND Model", "Image Segmentation", "Mask R-CNN", "NAIP", "Object Detection", "Parallel Programming", "PyCUDA", "PySheds", "PyTorch", "Raster Data", "Remote Sensing", "ResNet-50", "R-Tree", "Vector Data", "XGBoost", "3D Ray-Tracing", "Flood Inundation", "Hydrological Modeling", "Instance Segmentation", "LiDAR DSM", "Planetary Computer", "Solar Radiation", "STAC API", "Transfer Learning"]
+links:
+  - { label: "GitHub", href: "https://github.com/tess-vu/geoai-explorations" }
 lat: 39.953676698751416
 lon: -75.19877431476016
 summary: "Applied GeoAI workflows across GPU parallel programming in CUDA, deep convolutional networks, Mask R-CNN instance segmentation, and statewide hydrological terrain modeling."
 summaryVi: "Dự án triển khai nhiều quy trình GeoAI, từ lập trình song song trên GPU bằng CUDA đến xây dựng mạng nơ-ron tích chập sâu. Các ứng dụng còn bao gồm phân đoạn từng đối tượng trong ảnh bằng Mask R-CNN và mô hình hóa địa hình phục vụ phân tích thủy văn trên phạm vi toàn bang."
+cover: "https://framerusercontent.com/images/qVVKM2iOEN3duXL7c78kHaKJfc.gif"
 media:
   - { src: "https://framerusercontent.com/images/bRyELeRLtFUZ5eagQCsj2vxAB34.png", alt: "" }
   - { src: "https://framerusercontent.com/images/BgRp9W1P3tz4Bp6LTNqaC85F0M.png", alt: "" }

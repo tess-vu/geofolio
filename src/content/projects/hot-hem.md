@@ -4,11 +4,18 @@ titleVi: "Tối Ưu Hóa Cái Khổ: Tìm Tuyến Đường Nóng Nhất"
 code: HCM
 index: 15
 date: "2025-12"
+role: "Applied AI/ML Researcher"
+skills: [machine-learning, python, remote-sensing, computer-vision]
+keywords: ["Computer Vision", "Dijkstra's Algorithm", "GPU", "Image Segmentation", "Mask2Former", "Parallel Programming", "XGBoost", "ALOS PALSAR-2", "ArcGIS Pro", "Environmental Justice", "Feature Ablation", "GeoAI", "GLCM Texture", "Google Street View", "Land Surface Temperature", "Landsat 8/9", "NetworkX", "OSMnx", "Pedestrian Routing", "SAR Backscatter", "SHAP", "Spatial Cross-Validation", "Urban Heat Island"]
+links:
+  - { label: "GitHub", href: "https://github.com/tess-vu/hot-hem" }
 lat: 10.8106
 lon: 106.7091
 contourSource: hcmc
 summary: "A GeoAI pipeline integrating computer vision and remote sensing to predict micro-scale Land Surface Temperature (LST) and identify the hottest pedestrian routes in Ho Chi Minh City, highlighting systemic infrastructural deficits."
 summaryVi: "Quy trình GeoAI kết hợp thị giác máy tính với viễn thám để dự đoán nhiệt độ bề mặt đất (LST) cho từng khu vực nhỏ ở Thành phố Hồ Chí Minh. Qua việc xác định những tuyến đường đi bộ nóng nhất, nghiên cứu làm rõ những thiếu hụt mang tính hệ thống trong hạ tầng đô thị."
+wip: true
+cover: "https://framerusercontent.com/images/XA8VXf0l142q4Rcpbfn37RRfY7M.jpeg"
 media:
   - { src: "https://framerusercontent.com/images/shT0JQeB3Wqn3ayxlVp1RdCwXrU.png", alt: "" }
   - { src: "https://framerusercontent.com/images/dKoxf8fm6M8MPfw6Bw58liM9fY.png", alt: "" }

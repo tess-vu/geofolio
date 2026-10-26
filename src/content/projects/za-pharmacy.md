@@ -3,10 +3,22 @@ title: "Spatial Apartheid and Pharmacy Accessibility in South Africa"
 code: ZA
 index: 12
 date: "2025-01"
+role: "Applied Data Scientist, Geospatial Engineer, Researcher"
+team:
+  - { name: "Alex Stauffer", role: "App Developer, Researcher" }
+  - { name: "Jillian Kalman", role: "Applied Data Scientist,Researcher" }
+  - { name: "Joey Cahill", role: "Geospatial Engineer, Researcher" }
+client: "Distributed AI Research Institute (DAIR)"
+skills: [python, machine-learning, html-css-javascript, remote-sensing, sql]
+keywords: ["APIs", "Cloud Computing", "D3.js", "Dasymetric Mapping", "Data Journalism", "Dijkstra's Algorithm", "E2SFCA", "Fuzzy Matching", "Google Places API", "Healthcare Equity", "International Development", "Mapbox GL JS", "Network Analysis", "OSMnx", "Point-Pattern Analysis", "Pycnophylactic Downscaling", "Data Engineering", "React", "Scrollama", "Snowflake", "Spatial Apartheid", "SQL", "Turf.js", "Vector Tiles", "Vite", "Web Scraping"]
+links:
+  - { label: "GitHub", href: "https://github.com/tess-vu/south-africa-healthcare" }
 lat: -26.2041
 lon: 28.0473
 summary: "Cloud geodatabase, pycnophylactic population downscaling, and dual-metric network accessibility pipeline evaluating pharmaceutical access across South Africa under the National Health Insurance Act."
 summaryVi: "Dự án đánh giá khả năng tiếp cận thuốc ở Nam Phi trong khuôn khổ Đạo luật Bảo hiểm Y tế Quốc gia. Dự án sử dụng cơ sở dữ liệu địa lý trên nền tảng đám mây và phương pháp nội suy (pycnophylactic interpolation) để ước tính dân số cho từng khu vực nhỏ mà vẫn giữ nguyên tổng số dân của vùng gốc. Quy trình phân tích dùng hai chỉ số để đo khả năng tiếp cận theo mạng lưới giao thông."
+wip: true
+cover: "https://framerusercontent.com/images/LaD9ACeUaAqZ03dWrSAINJViPk.png"
 ---
 
 South Africa's healthcare system is divided by a stark structural imbalance where public and private medicine funding is split roughly 50/50, yet the public system serves over 80% of the population while private pharmacies serve the remaining 20%. The National Health Insurance (NHI) Act of 2024 establishes a public fund to subsidize care and allow citizens to obtain prescribed medications at private pharmacies in an effort to alleviate this divide. However, funding mechanisms alone cannot overcome the enduring physical geography of the Group Areas Act of 1950 and apartheid-era spatial planning, which segregated Black African, Coloured, and Indian populations into peripheral townships and former homelands far from commercial infrastructure.

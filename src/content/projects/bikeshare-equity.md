@@ -3,11 +3,17 @@ title: "Spatiotemporal Bikeshare Demand Forecasting: An Equity Audit"
 code: PHL
 index: 10
 date: "2025-11"
+role: "Applied Data Scientist, Researcher"
+skills: [r, machine-learning]
+keywords: ["Negative Binomial", "Poisson", "Panel Data", "Predictive Modeling", "Polychronicity", "Regression", "Sociotemporal", "Spatiotemporal", "Algorithmic Fairness", "Autoregressive Lags", "Equity Audit", "Fixed Effects", "GLM", "Micro-Mobility", "OLS", "OSF Pre-Registration", "Time Series"]
+links:
+  - { label: "GitHub", href: "https://github.com/tess-vu/spatiotemporal-bikeshare-prediction" }
 lat: 39.95252033987354
 lon: -75.16388027051171
 contourSource: philadelphia
 summary: "Pre-registered algorithmic equity audit introducing sociotemporal polychronic interaction terms to Philadelphia Indego bikeshare demand forecasting, revealing how standard models prioritize majority-white neighborhoods and how culturally-informed features redistribute predictive accuracy."
 summaryVi: "Để đánh giá tính công bằng của thuật toán theo đề cương đã đăng ký trước, nghiên cứu bổ sung các biến tương tác vào mô hình dự báo nhu cầu sử dụng xe đạp công cộng Indego ở Philadelphia. Các biến này phản ánh những nhịp sinh hoạt đan xen trong từng cộng đồng. Kết quả cho thấy các mô hình thông dụng ưu tiên những khu có đa số cư dân là người da trắng. Nghiên cứu cũng chỉ ra độ chính xác của dự báo thay đổi ra sao giữa các khu khi đưa yếu tố văn hóa vào mô hình."
+cover: "https://framerusercontent.com/images/RD5eBk8jkVfFNxEWEuQBPWmUBU.png"
 media:
   - { src: "https://framerusercontent.com/images/pINNPOs5sNbFHMLhOFlpFDiDxLU.png", alt: "" }
   - { src: "https://framerusercontent.com/images/gaa5EM4FkdqVGiCtGQGFGGRytBA.png", alt: "" }
