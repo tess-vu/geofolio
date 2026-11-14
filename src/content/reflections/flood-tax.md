@@ -237,23 +237,23 @@ The integration of Sentinel-1 SAR imagery to validate the regulatory boundary re
 ## Figures
 <br>
 
-![](/media/figures/fig1_sfha_map_comparison.png)
+![Figure 1](/media/figures/fig1_sfha_map_comparison.png)
 *Figure 1: Illustrates the SFHA boundary in two contrasting study markets.*
 <br><br>
 
-![](/media/figures/fig2_sfha_zoomed_comparison.png)
+![Figure 2](/media/figures/fig2_sfha_zoomed_comparison.png)
 *Figure 2: Zoomed insets showing how the regulatory cutoff bisects residential neighborhoods.*
 <br><br>
 
-![](/media/figures/fig3_causal_pathway.png)
+![Figure 3](/media/figures/fig3_causal_pathway.png)
 *Figure 3: Summarizes the causal pathway from SFHA reclassification to distributional outcomes.*
 <br><br>
 
-![](/media/figures/fig4_scatter_comparison.png)
+![Figure 4](/media/figures/fig4_scatter_comparison.png)
 *Figure 4: Preliminary descriptive evidence on the distribution of SFHA exposure across neighborhood demographics in two contrasting markets.*
 <br><br>
 
-![](/media/figures/fig5_income_comparison.png)
+![Figure 5](/media/figures/fig5_income_comparison.png)
 *Figure 5: Preliminary descriptive evidence on the distribution of SFHA exposure across neighborhood demographics in two contrasting markets.*
 <br><br>
 

@@ -10,7 +10,7 @@ cover: "https://media-cldnry.s-nbcnews.com/image/upload/newscms/2018_49/2675736/
 ### Written for SSPP 6080: Climate Change and Economic Opportunity
 <br>
 
-![](https://media-cldnry.s-nbcnews.com/image/upload/newscms/2018_49/2675736/181207-yellow-vests-protests-france-ac-422p.jpg)
+![Cars burn as protesters wearing yellow vests (gilets jaunes) clash with riot police near the Arc de Triomphe as part of a demonstration over high fuel prices on the Champs Elysee in Paris, France on December 1, 2018. — Photo by Yoan Valat / EPA](https://media-cldnry.s-nbcnews.com/image/upload/newscms/2018_49/2675736/181207-yellow-vests-protests-france-ac-422p.jpg)
 <br>
 
 *"Cars burn as protesters wearing yellow vests (gilets jaunes) clash with riot police near the Arc de Triomphe as part of a demonstration over high fuel prices on the Champs Elysee in Paris, France on December 1, 2018."* [*Photo by Yoan Valat / EPA*](https://www.nbcnews.com/think/opinion/france-s-violent-yellow-vest-protests-are-about-much-more-ncna945481)
