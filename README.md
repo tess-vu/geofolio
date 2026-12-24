@@ -1,6 +1,6 @@
 # Tess Vu Astro Geospatial Portfolio
 
-Static Astro site on GitHub Pages, plain Astro w/o frameworks. JS on content pages with small inline script (~3.5 KB) that applies theme, palette, and fonts before plus Translatable toggle where Vietnamese text appears.
+Static Astro site on GitHub Pages, plain Astro w/o frameworks. One small inline script applies daylight/UV theme before paint; Translatable toggle runs where Vietnamese text appears.
 
 ## Development
 
@@ -8,7 +8,7 @@ Node 24 LTS (`.nvmrc`). Node 22.18+ also works for `npm run verify`.
 
 ```
 npm install
-npm run verify          # Offline Checks: Contrast, contour determinism, labels, contour assets
+npm run verify          # Offline Checks: Contour determinism, labels, contour assets
 npm run check           # Astro check (types + templates)
 npm run dev             # http://localhost:4321/
 npm run build           # -> dist/
@@ -23,14 +23,12 @@ npm run media           # Download Framer images into public/media/ (see Media)
 | Route                                   | What                                                                                                    |
 | --------------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | `/`                                     | Hero (name, bilingual role, graticule, SLC contours) + six recent works                                 |
-| `/works/`                               | Canton-tile grid of all `projects` w/ skills filter                                                    |
+| `/works/`                               | Canton-tile grid of all `projects` w/ skills filter                                                     |
 | `/works/<slug>/`                        | Project Page: Contours, facts (date, team, client, skills, keywords, links), body, figures, other works |
 | `/categories/<skill>/`                  | Works filtered by skill                                                                                 |
 | `/reflections/`, `/reflections/<slug>/` | Reading list                                                                                            |
 | `/about/`                               | About, education, professional, places (contour tiles)                                                  |
 | `/404`                                  | Not Found                                                                                               |
-| `/style/`                               | Design-System Bench (noindex)                                                                           |
-| `/palettes.css`                         | Generated Palette Stylesheet (Prerendered Endpoint)                                                     |
 
 `/works/grid`, `/works/list` and `/categories/<skill>/grid|list` redirect to single grid.
 
@@ -40,29 +38,13 @@ Reflection entries live in `src/content/reflections/`. Set `category` to `Book`,
 
 ## Color Tokens
 
-```
-src/styles/palettes.ts    15 palettes (data) -> role values per palette, theme and flip
-src/pages/palettes.css.ts Emits them as CSS custom properties (render-blocking <link>)
-src/styles/tokens.css     Derived tokens (--paper, --rule...), type, space, motion
-src/lib/color.ts          OKLCH conversion, gamut clamp, WCAG contrast, oklch mixing
-src/lib/bootstrap.ts      Inline <head> Script: Applies prefs before paint, wires toggle
-```
+Roles are frozen to `cobalt-quad` in `src/styles/tokens.css`: the base `:root` block is the UV theme, and `:root[data-theme='daylight']` overrides it. `--tint` is fixed at 0.5. A small inline script (`src/lib/theme.ts`) sets `data-theme` from `localStorage["tv:prefs"].theme`, defaulting to UV, and wires the header toggle. No-JS visitors get UV and no toggle.
 
-Switching is attribute-driven on `<html>`: `data-palette`, `data-theme="daylight|uv"`, `data-flip="true|false"`, plus `--tint` (0 = palette color paper, 1 = near-neutral). Prefs persist in `localStorage["tv:prefs"]`. W/o a stored theme, OS setting decides (dark -> UV) and keeps following it. Default is `cobalt-quad` at tint 0.5. No-JS visitors get daylight, or UV for default palette if their OS prefers dark.
-
-Roles: `--paper-pure` and `--paper-neutral` mix into `--paper`; `--ink`; `--accent`, `--accent-2`; `--accent-text` (accent if it passes AA, else ink, used for links); `--line-lo`, `--line-hi`; `--rule`; `--focus`.
-
-### Contrast
-
-`--ink` and `--accent-text` are checked at tint 0, .25, .5, .75 and 1. If a palette's own ink fails anywhere it falls back to near-black/near-white (or pure black/white if needed). `--focus` must reach 3:1. `npm run verify` fails if any palette, theme and flip combination regresses; `/style` shows the table and a live readout.
-
-### UV Theme
-
-Paper is the source hue at OKLCH L 0.2 (chroma capped). Text is the other palette color lifted to L 0.93+, low chroma. Lines are palette colors pushed to neon, past sRGB on purpose so P3 screens show them more vivid. Flip in UV swaps which hue tints the paper and reverses the line gradient.
+Roles: `--paper-pure` and `--paper-neutral` mix into `--paper`; `--ink`; `--accent`, `--accent-2`; `--accent-text` (used for links); `--line-lo`, `--line-hi`; `--rule`; `--focus`.
 
 ## Fonts
 
-`/style` has separate text, display and mono selectors. Choices save to `localStorage["tv:prefs"]` and apply site-wide. Space Grotesk and JetBrains Mono are defaults; the WOFF2 faces in `src/assets/fonts/` (Barber, Danhda, Finesse, Patriot, Westgate, incl. named variants) are also there. Some decorative faces don't cover Vietnamese, so check the samples on `/style`.
+Space Grotesk (text and display) and JetBrains Mono are fixed via `--font-text`, `--font-display`, `--font-mono` in `src/styles/tokens.css`, loaded from @fontsource. The decorative WOFF2 faces (Barber, Danhda, Finesse, Patriot, Westgate) remain in `src/assets/fonts/` with `@font-face` rules in `src/styles/font-faces.css` in case they're wanted again as site doesn't use them.
 
 ## Contours
 

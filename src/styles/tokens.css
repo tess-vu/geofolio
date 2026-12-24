@@ -1,26 +1,35 @@
 /*
- * Static tokens. Palette-specific roles come from /palettes.css (generated from palettes.ts):
- *   --paper-pure  --paper-neutral  --ink  --accent  --accent-2  --accent-text
- *   --line-lo  --line-hi  --focus
- * Everything below derives from those
+ * Static tokens. Roles frozen from cobalt-quad.
+ * Base = UV, daylight overrides under :root[data-theme='daylight'].
  */
 :root {
+  /* Frozen roles (cobalt-quad, UV) */
+  --paper-pure: oklch(0.2 0.041 93.2);
+  --paper-neutral: oklch(0.16 0.01 93.2);
+  --ink: oklch(0.93 0.0333 268.36);
+  --accent: oklch(0.7 0.2527 30.19);
+  --accent-2: oklch(0.8 0.1782 79.17);
+  --accent-text: oklch(0.7 0.2527 30.19);
+  --line-lo: oklch(0.72 0.2141 268.36);
+  --line-hi: oklch(0.8702 0.1851 93.2);
+  --focus: oklch(0.7 0.2527 30.19);
+
   /* color (derived) */
-  --tint: 0.5; /* 0 = palette color paper, 1 = near-neutral paper, set at runtime on <html> */
+  --tint: 0.5; /* 0 = palette color paper, 1 = near-neutral paper */
   --paper: color-mix(in oklch, var(--paper-pure), var(--paper-neutral) calc(var(--tint) * 100%));
   /* neutral blends use oklab: oklch would swing through unrelated hues (blue + yellow -> green) */
-  --rule: color-mix(in oklab, var(--ink) 28%, var(--paper));
+  --rule: color-mix(in oklab, var(--line-lo) 40%, var(--paper));
   --rule-strong: color-mix(in oklab, var(--ink) 60%, var(--paper));
-  --tile-frame: color-mix(in oklab, var(--line-lo) 70%, var(--paper));
+  --tile-frame: color-mix(in oklab, var(--line-lo) 55%, var(--paper));
   /* fixed (palette-independent) red for active triangle on /about */
   --active-mark: oklch(0.58 0.22 27);
-  color-scheme: light;
+  color-scheme: dark;
 
   /* Type */
   --font-text: 'Space Grotesk Variable', 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
   /*
-   * Display face defaults to text face, /style can override. Must cover Vietnamese or stay on Latin-only text
+   * Display face defaults to text face. Must cover Vietnamese or stay on Latin-only text
    */
   --font-display: var(--font-text);
   --display-weight: 700;
@@ -97,10 +106,19 @@
   }
 }
 
-:root[data-theme='uv'] {
-  color-scheme: dark;
-  --rule: color-mix(in oklab, var(--line-lo) 40%, var(--paper));
-  --tile-frame: color-mix(in oklab, var(--line-lo) 55%, var(--paper));
+:root[data-theme='daylight'] {
+  color-scheme: light;
+  --paper-pure: #f3d260;
+  --paper-neutral: oklch(0.975 0.01 93.2);
+  --ink: #2d45a6;
+  --accent: oklch(0.5489 0.1872 30.19);
+  --accent-2: oklch(0.7402 0.132 79.17);
+  --accent-text: oklch(0.4325 0.1586 268.36);
+  --line-lo: oklch(0.4325 0.1586 268.36);
+  --line-hi: oklch(0.5489 0.1872 30.19);
+  --focus: oklch(0.5489 0.1872 30.19);
+  --rule: color-mix(in oklab, var(--ink) 28%, var(--paper));
+  --tile-frame: color-mix(in oklab, var(--line-lo) 70%, var(--paper));
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,15 +1,13 @@
 /**
  * Custom offline checks. Run: npm run verify (Node >= 22.18 strips TS types)
- *  1. Every palette x theme x flip: --ink and --accent-text >= 4.5:1, --focus >= 3:1, across tint range
- *  2. Contours deterministic and print reference hashes
- *  3. Every label is NFC-normalized and non-empty
- *  4. Every file in src/assets/contours/ prepares cleanly (SVG, under inline size limit) or exists (PNG)
- *  5. Every place and every project w/ `contourSource:` has <id>.svg + <id>-thumb.svg (or recorded, intentional fallback), made w/ current settings, within size budgets, w/ data-elev on every shape
+ *  1. Contours deterministic and print reference hashes
+ *  2. Every label is NFC-normalized and non-empty
+ *  3. Every file in src/assets/contours/ prepares cleanly (SVG, under inline size limit) or exists (PNG)
+ *  4. Every place and every project w/ `contourSource:` has <id>.svg + <id>-thumb.svg (or recorded, intentional fallback), made w/ current settings, within size budgets, w/ data-elev on every shape
  */
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { contrastTable } from '../src/styles/palettes.ts';
 import { generateContours } from '../src/lib/contours.ts';
 import { SHAPE_ELEMENT, prepareContourSvg, splitContourLayers, type PreparedSvg } from '../src/lib/svg.ts';
 import { DRIFT_BAND_THUMBS, MAX_INLINE_SVG_BYTES } from '../src/lib/contour-files.ts';
@@ -31,22 +29,7 @@ const fail = (msg: string) => {
   console.error(`  ${msg}`);
 };
 
-console.log('1. Contrast (min over tint 0...1)');
-let worst = Infinity;
-let combos = 0;
-for (const row of contrastTable()) {
-  for (const c of row.cells) {
-    combos++;
-    const tag = `${row.palette.id} ${c.theme}${c.flip ? ' flipped' : ''}`;
-    worst = Math.min(worst, c.report.inkMin, c.report.accentTextMin);
-    if (c.report.inkMin < 4.5) fail(`${tag}: ink ${c.report.inkMin.toFixed(2)}`);
-    if (c.report.accentTextMin < 4.5) fail(`${tag}: accent-text ${c.report.accentTextMin.toFixed(2)}`);
-    if (c.report.focusMin < 3) fail(`${tag}: focus ${c.report.focusMin.toFixed(2)}`);
-  }
-}
-console.log(`  ${combos} combinations checked, worst text ratio ${worst.toFixed(2)}`);
-
-console.log('2. Contour determinism');
+console.log('1. Contour determinism');
 const hash = (v: unknown) => createHash('sha256').update(JSON.stringify(v)).digest('hex').slice(0, 16);
 const slugs = readdirSync(PROJECT_DIR)
   .filter((f) => f.endsWith('.md'))
@@ -58,7 +41,7 @@ for (const seed of [...slugs, 'tess-vu']) {
   console.log(`  ${seed.padEnd(16)} ${a}`);
 }
 
-console.log('3. Labels');
+console.log('2. Labels');
 for (const [key, v] of Object.entries(LABELS)) {
   for (const s of [v.en, v.vi]) {
     if (!s.trim()) fail(`${key}: empty string`);
@@ -67,7 +50,7 @@ for (const [key, v] of Object.entries(LABELS)) {
 }
 console.log(`  ${Object.keys(LABELS).length} pairs OK`);
 
-console.log('4. Provided contour assets (top level only; subfolders such as archive/ are ignored)');
+console.log('3. Provided contour assets (top level only; subfolders such as archive/ are ignored)');
 const assetDir = 'src/assets/contours';
 const prepared = new Map<string, PreparedSvg>();
 const shapeCount = (svg: string) => [...svg.matchAll(SHAPE_ELEMENT)].length;
@@ -101,7 +84,7 @@ for (const f of readdirSync(assetDir, { withFileTypes: true })
   }
 }
 
-console.log('5. Cropped contours (npm run contours): present or intentional fallback, current, in budget, data-elev');
+console.log('4. Cropped contours (npm run contours): present or intentional fallback, current, in budget, data-elev');
 const fallbacks = readFallbacks();
 const jobs = loadJobs();
 let ok = 0;

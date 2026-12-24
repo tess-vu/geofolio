@@ -8,8 +8,7 @@ import '../styles/contours.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import BiLabel from '../components/BiLabel.astro';
-import { bootstrapScript } from '../lib/bootstrap.ts';
-import { DEFAULTS } from '../styles/palettes.ts';
+import { themeScript } from '../lib/theme.ts';
 import { withBase } from '../lib/paths.ts';
 import { SITE } from '../data/site.ts';
 import type { NavId } from '../lib/nav.ts';
@@ -27,7 +26,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
 ---
 
 <!doctype html>
-<html lang="en" data-palette={DEFAULTS.palette} data-flip="false">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -36,9 +35,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     {canonical && !noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" href={withBase('favicon.svg')} type="image/svg+xml" />
-    <!-- Palette Roles: Render-blocking on purpose so attributes set below never flash -->
-    <link rel="stylesheet" href={withBase('palettes.css')} />
-    <script is:inline set:html={bootstrapScript()} />
+    <script is:inline set:html={themeScript()} />
   </head>
   <body>
     <a class="skip-link" href="#main">

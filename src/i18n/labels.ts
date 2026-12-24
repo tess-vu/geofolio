@@ -51,9 +51,6 @@ export const LABELS = {
   skip: { en: 'Skip to Content', vi: 'Đến Thẳng Nội Dung Chính' },
   back: { en: 'All Works', vi: 'Tất Cả Dự Án' },
   back_reflections: { en: 'All Reflections', vi: 'Tất Cả Bài Viết' },
-  palette: { en: 'Palette', vi: 'Bảng Màu' },
-  theme: { en: 'Theme', vi: 'Giao Diện' },
-  design_system: { en: 'Design System', vi: 'Hệ Thống Thiết Kế' },
 } as const satisfies Record<string, LabelPair>;
 
 export type LabelKey = keyof typeof LABELS;
