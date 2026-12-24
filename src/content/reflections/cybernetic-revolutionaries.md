@@ -6,9 +6,9 @@ status: reading
 category: "Book"
 link: "https://www.thriftbooks.com/w/cybernetic-revolutionaries-technology-and-politics-in-allendes-chile_eden-medina/11304764/"
 source: "thriftbooks"
-cover: "https://framerusercontent.com/images/eNbx5IKqfEPatw0zw58KuRX9s.png"
+cover: "/media/reflections/cybernetic-revolutionaries/01.png"
 media:
-  - { src: "https://framerusercontent.com/images/q37BIkrszsyPid2VuAmqCAYEXdI.jpg", alt: "" }
+  - { src: "/media/reflections/cybernetic-revolutionaries/02.jpg", alt: "" }
 ---
 
 ## Description

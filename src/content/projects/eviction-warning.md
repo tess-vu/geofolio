@@ -18,18 +18,18 @@ lon: -75.19877431476016
 contourSource: philadelphia
 summary: "Discrete predictive modeling and full-stack triage platform for eviction risk assessment to equitably direct municipal housing aid."
 summaryVi: "Nền tảng full-stack dùng mô hình dự báo rời rạc để đánh giá nguy cơ người thuê nhà bị buộc phải dọn đi. Dựa trên mức độ rủi ro, hệ thống xếp thứ tự ưu tiên cho từng trường hợp để giúp thành phố phân bổ nguồn hỗ trợ nhà ở một cách công bằng."
-cover: "https://framerusercontent.com/images/wM7f5TjaW5JsXFhhdiBoEByVs.png"
+cover: "/media/projects/eviction-warning/01.png"
 media:
-  - { src: "https://framerusercontent.com/images/Smu28xfxBA2PdPIuDSm5a7WibbM.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/6MYdmV3Iy7EmPx8ga7ygAK0k.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/wM7f5TjaW5JsXFhhdiBoEByVs.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/LsxkDJFHDd81cbFfzRqBB0R0s.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/8TRhzReN874Tkh3ClvpV9ageVo.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/WBKyOQA7aUU7wUZjEwptf68dBaU.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/Bg2ui9OrD6YgqEiYExKLhwEaM.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/FVONgHex7nNnK0u6G1j7Ojwki0.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/wjl3bgOPM4WkdEa5AIdEr7JGwE.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/GXkMs7bdmdcelkNQnze18IsYg.png", alt: "" }
+  - { src: "/media/projects/eviction-warning/02.png", alt: "" }
+  - { src: "/media/projects/eviction-warning/03.png", alt: "" }
+  - { src: "/media/projects/eviction-warning/01.png", alt: "" }
+  - { src: "/media/projects/eviction-warning/04.png", alt: "" }
+  - { src: "/media/projects/eviction-warning/05.png", alt: "" }
+  - { src: "/media/projects/eviction-warning/06.png", alt: "" }
+  - { src: "/media/projects/eviction-warning/07.png", alt: "" }
+  - { src: "/media/projects/eviction-warning/08.png", alt: "" }
+  - { src: "/media/projects/eviction-warning/09.png", alt: "" }
+  - { src: "/media/projects/eviction-warning/10.png", alt: "" }
 ---
 
 Eviction is a cause and consequence of poverty that destabilizes entire neighborhoods. Municipal responses to housing instability are typically reactive where deploying legal aid and rental assistance comes only after filing volumes escalate into a crisis. This project was built for the Philadelphia Office of Homeless Services and the Fair Housing Commission with the concept of transitioning city planning from reactive crisis management to proactive intervention. The system combines an R statistical modeling pipeline with a Python and Vue.js operational stack to forecast monthly eviction filings at the census tract level, allowing staff to direct aid before court dates occur.

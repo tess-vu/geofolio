@@ -13,19 +13,19 @@ lon: -87.6376645253998
 contourSource: chicago
 summary: "A spatial predictive policing model designed to forecast forced entry burglaries in Chicago using built environment features and 311 infrastructure complaints to guide equitable municipal resource allocation."
 summaryVi: "Mô hình dự báo tội phạm theo không gian được thiết kế để giúp cảnh sát Chicago xác định những nơi dễ xảy ra các vụ đột nhập trộm cắp bằng thủ đoạn cạy cửa, phá khóa. Dữ liệu đầu vào gồm đặc điểm của môi trường xây dựng và những phản ánh về hạ tầng gửi qua hệ thống 311. Mục tiêu là giúp thành phố phân bổ nguồn lực công bằng hơn."
-cover: "https://framerusercontent.com/images/iGgsTuF5BdnWyLBq3AibYEyDfQ.png"
+cover: "/media/projects/predictive-policing/01.png"
 media:
-  - { src: "https://framerusercontent.com/images/9QOWbJDD2lU3NscwDYiODCjZtV8.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/iiyTvxYNaChJJ9XBCHFjcqlev4Y.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/ER83Q18Gnl855sXXtSPd6F1kws.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/C3AyQY1d6M95rnsrf8QQxyOTQr4.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/hDHqzxKG0pslsadAUlaWQhivw.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/9KpFNjHV8fzZsEvN5zsewPHxtrM.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/rPzbzuskiR0NAOWOOVSmrAVPBWM.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/3bDaRw54j1v8ryQXI4Ugr3VorFY.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/FMIAPHb02qz0d27WtDtvlfS5ufM.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/G0vWwHtu5cNjBgOD1IA6CQrH4A.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/nTugR9UMATL0D8exceiptVOqwlU.png", alt: "" }
+  - { src: "/media/projects/predictive-policing/02.png", alt: "" }
+  - { src: "/media/projects/predictive-policing/03.png", alt: "" }
+  - { src: "/media/projects/predictive-policing/04.png", alt: "" }
+  - { src: "/media/projects/predictive-policing/05.png", alt: "" }
+  - { src: "/media/projects/predictive-policing/06.png", alt: "" }
+  - { src: "/media/projects/predictive-policing/07.png", alt: "" }
+  - { src: "/media/projects/predictive-policing/08.png", alt: "" }
+  - { src: "/media/projects/predictive-policing/09.png", alt: "" }
+  - { src: "/media/projects/predictive-policing/10.png", alt: "" }
+  - { src: "/media/projects/predictive-policing/11.png", alt: "" }
+  - { src: "/media/projects/predictive-policing/12.png", alt: "" }
 ---
 
 This project develops a spatial predictive model for forced entry burglaries in Chicago. The workflow is specifically designed to test the viability of ethical predictive policing. Unlike traditional models that often rely on biased demographic data or arrest records, this analysis restricts predictors strictly to the built environment and 311 service requests. The core hypothesis tests whether physical signs of neighborhood disinvestment, specifically single street light out complaints, can effectively predict burglary hotspots without reporting bias. The ultimate goal is to shift the focus from policing individuals to maintaining urban infrastructure.

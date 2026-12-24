@@ -12,20 +12,20 @@ lat: 39.953676698751416
 lon: -75.19877431476016
 summary: "Applied GeoAI workflows across GPU parallel programming in CUDA, deep convolutional networks, Mask R-CNN instance segmentation, and statewide hydrological terrain modeling."
 summaryVi: "Dự án triển khai nhiều quy trình GeoAI, từ lập trình song song trên GPU bằng CUDA đến xây dựng mạng nơ-ron tích chập sâu. Các ứng dụng còn bao gồm phân đoạn từng đối tượng trong ảnh bằng Mask R-CNN và mô hình hóa địa hình phục vụ phân tích thủy văn trên phạm vi toàn bang."
-cover: "https://framerusercontent.com/images/qVVKM2iOEN3duXL7c78kHaKJfc.gif"
+cover: "/media/projects/hp-geoai/01.gif"
 media:
-  - { src: "https://framerusercontent.com/images/bRyELeRLtFUZ5eagQCsj2vxAB34.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/BgRp9W1P3tz4Bp6LTNqaC85F0M.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/IbCheMnUlIFODFxUc1ECGWiXdyI.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/EarodOMUy4OrM5IpZ5mCZZrbRNk.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/RhXHoOGRs7e9u3lkYNY7T4LuUE.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/CKoxrhbE2uIim85dKf4jKTmDuo.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/i57fdEI2brVnZcszjnWiu64rY.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/AqWABtlhNSoTXjxLhvZLetJxQh0.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/FKGwP7jv1gWXHQqIuD5Ioi78RFQ.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/doAtpX2jDfHrXY1DiDOVpkvKWeU.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/YZCZ7i4QjwWLHqou4tOAsNitfg.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/qVVKM2iOEN3duXL7c78kHaKJfc.gif", alt: "" }
+  - { src: "/media/projects/hp-geoai/02.png", alt: "" }
+  - { src: "/media/projects/hp-geoai/03.png", alt: "" }
+  - { src: "/media/projects/hp-geoai/04.png", alt: "" }
+  - { src: "/media/projects/hp-geoai/05.png", alt: "" }
+  - { src: "/media/projects/hp-geoai/06.png", alt: "" }
+  - { src: "/media/projects/hp-geoai/07.png", alt: "" }
+  - { src: "/media/projects/hp-geoai/08.png", alt: "" }
+  - { src: "/media/projects/hp-geoai/09.png", alt: "" }
+  - { src: "/media/projects/hp-geoai/10.png", alt: "" }
+  - { src: "/media/projects/hp-geoai/11.png", alt: "" }
+  - { src: "/media/projects/hp-geoai/12.png", alt: "" }
+  - { src: "/media/projects/hp-geoai/01.gif", alt: "" }
 ---
 
 This repository contains a collection of technical implementations and methodological explorations in Geospatial Artificial Intelligence (GeoAI), computer vision, and high-performance spatial computing. The workflows span low-level C++ GPU kernel programming with `PyCUDA`, deep convolutional architectures in `PyTorch` and `Keras`, automated cloud raster pipelines via the Microsoft Planetary Computer STAC API, and large-scale hydrological and vector indexing algorithms.

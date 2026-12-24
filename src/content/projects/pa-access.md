@@ -13,15 +13,15 @@ lon: -75.19868576696197
 contourSource: philadelphia
 summary: "An applied spatial analysis evaluating healthcare accessibility for vulnerable populations across Pennsylvania and identifying gaps in harm reduction resource allocation within Philadelphia."
 summaryVi: "Nghiên cứu dùng phân tích không gian để đánh giá mức độ tiếp cận dịch vụ y tế của các nhóm dân cư dễ bị tổn thương trên toàn bang Pennsylvania. Riêng ở Philadelphia, nghiên cứu còn xác định những nơi chưa được phân bổ đủ nguồn lực cho các hoạt động giảm thiểu tác hại."
-cover: "https://framerusercontent.com/images/ifumT19SckZmBcs9aZne4accRKg.png"
+cover: "/media/projects/pa-access/01.png"
 media:
-  - { src: "https://framerusercontent.com/images/AiLi497kRD6DmgEmMNH3Kgg1oQ.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/QJNRVXkIysFOOAPk5JYRAhvnvSE.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/iQZNsjwK6Wnfsin59f8cAJ0ME.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/XNIAuEU9pc66AMjSyIL6ZyZEqc.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/8rkqp4JkLtBupjHgAso6etykG38.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/zVbKyAs27rVoPambUShXgMyoUf8.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/jXMU75WYTFERJ2sSjLhVanPQ.png", alt: "" }
+  - { src: "/media/projects/pa-access/02.png", alt: "" }
+  - { src: "/media/projects/pa-access/03.png", alt: "" }
+  - { src: "/media/projects/pa-access/04.png", alt: "" }
+  - { src: "/media/projects/pa-access/05.png", alt: "" }
+  - { src: "/media/projects/pa-access/06.png", alt: "" }
+  - { src: "/media/projects/pa-access/07.png", alt: "" }
+  - { src: "/media/projects/pa-access/08.png", alt: "" }
 ---
 
 This project investigates spatial disparities in public health infrastructure across two distinct scales, which are statewide hospital accessibility in Pennsylvania, and neighborhood-level resource allocation for substance use in Philadelphia. The primary objective is to evaluate spatial equity by determining whether vulnerable populations defined by low income, advanced age, or high substance use incidence disproportionately lack access to critical care. By integrating demographic data from the American Community Survey (ACS) with municipal facility locations, the study aims to pinpoint specific gaps in the social safety net that require targeted intervention.

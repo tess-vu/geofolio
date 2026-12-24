@@ -12,26 +12,26 @@ client: "Philly Emerging Contaminants Initiative (PECI)"
 skills: [html-css-javascript, python, r, computer-vision]
 keywords: ["Empirical Study", "Environmental Sampling", "Primary Data", "Wet Lab", "ArcGIS StoryMaps", "Environmental Justice", "Fluorescence Microscopy", "ICP-MS", "ImageJ", "LC-MS/MS", "Microplastics", "Moran's I", "PFAS", "Social Vulnerability Index", "Spatial Autocorrelation", "Water Quality"]
 links:
-  - { label: "Project site", href: "https://tess-vu.github.io/peci-folio/" }
+  - { label: "Project Site", href: "https://tess-vu.github.io/peci-folio/" }
 lat: 39.93251101920102
 lon: -75.21209421519835
 contourSource: philadelphia
 summary: "Source-to-tap environmental monitoring and spatial analysis tracking PFAS, microplastics, and toxic elements across 14 Philadelphia tributaries and 28 built-environment drinking water sites."
 summaryVi: "Dự án kết hợp quan trắc môi trường với phân tích không gian để theo dõi PFAS, vi nhựa và các nguyên tố độc hại trong nước từ nguồn đến vòi. Phạm vi khảo sát gồm 14 phụ lưu và 28 điểm lấy nước uống tại các công trình đô thị ở Philadelphia."
-cover: "https://framerusercontent.com/images/5CkoUJvFIibMcKYUSXRbT8Pcuw.png"
+cover: "/media/projects/peci/01.png"
 media:
-  - { src: "https://framerusercontent.com/images/ExStXrh9oAvsVQdgFUHbAwhvQks.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/kokEHTjBMtkI3w85vwDKDIPs20M.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/W7ru6LJwD0Evj8OBdnVf0aettbY.jpg", alt: "" }
-  - { src: "https://framerusercontent.com/images/cXFRoOgBKWk1zeuWxttKckHhWI.jpg", alt: "" }
-  - { src: "https://framerusercontent.com/images/7nMe9WrtHhKdkFtjaSGa2Sg.jpg", alt: "" }
-  - { src: "https://framerusercontent.com/images/vp3hM2ovRpz7rO92Ww702ryHQ3I.jpg", alt: "" }
-  - { src: "https://framerusercontent.com/images/FLkqGLSbncHg5jcVPp2JyNnrfXE.jpg", alt: "" }
-  - { src: "https://framerusercontent.com/images/tN5BYpx1RcYmtJGTPZVLxfXePl4.jpg", alt: "" }
-  - { src: "https://framerusercontent.com/images/oGraIbOHX8LzusyX6ftU9EOBMk.jpg", alt: "" }
-  - { src: "https://framerusercontent.com/images/3g45pCz1Jlq1aahFE4h570tqmzA.jpg", alt: "" }
-  - { src: "https://framerusercontent.com/images/ohzQVvgyVccDkPYatM7ZCB1kRgc.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/5CkoUJvFIibMcKYUSXRbT8Pcuw.png", alt: "" }
+  - { src: "/media/projects/peci/02.png", alt: "" }
+  - { src: "/media/projects/peci/03.png", alt: "" }
+  - { src: "/media/projects/peci/04.jpg", alt: "" }
+  - { src: "/media/projects/peci/05.jpg", alt: "" }
+  - { src: "/media/projects/peci/06.jpg", alt: "" }
+  - { src: "/media/projects/peci/07.jpg", alt: "" }
+  - { src: "/media/projects/peci/08.jpg", alt: "" }
+  - { src: "/media/projects/peci/09.jpg", alt: "" }
+  - { src: "/media/projects/peci/10.jpg", alt: "" }
+  - { src: "/media/projects/peci/11.jpg", alt: "" }
+  - { src: "/media/projects/peci/12.png", alt: "" }
+  - { src: "/media/projects/peci/01.png", alt: "" }
 ---
 
 Philadelphia is one of the largest cities in the United States that relies entirely on surface water for its drinking supply with no groundwater backup or aquifer reserve. What enters the Delaware and Schuylkill Rivers upstream arrives directly at the intakes of the city's three water treatment plants: Baxter, Queen Lane, and Belmont. Upstream legacy contamination, including aqueous film-forming foam (AFFF) plumes exceeding 300,000 parts per trillion (ppt) at the former Willow Grove Naval Air Station and Horsham Air Guard Station alongside acute industrial spills such as the March 2023 Bristol Township latex-emulsion release, shows the vulnerability of surface-water intakes.

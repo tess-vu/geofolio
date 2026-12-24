@@ -13,19 +13,19 @@ lon: -75.16388027051171
 contourSource: philadelphia
 summary: "Pre-registered algorithmic equity audit introducing sociotemporal polychronic interaction terms to Philadelphia Indego bikeshare demand forecasting, revealing how standard models prioritize majority-white neighborhoods and how culturally-informed features redistribute predictive accuracy."
 summaryVi: "Để đánh giá tính công bằng của thuật toán theo đề cương đã đăng ký trước, nghiên cứu bổ sung các biến tương tác vào mô hình dự báo nhu cầu sử dụng xe đạp công cộng Indego ở Philadelphia. Các biến này phản ánh những nhịp sinh hoạt đan xen trong từng cộng đồng. Kết quả cho thấy các mô hình thông dụng ưu tiên những khu có đa số cư dân là người da trắng. Nghiên cứu cũng chỉ ra độ chính xác của dự báo thay đổi ra sao giữa các khu khi đưa yếu tố văn hóa vào mô hình."
-cover: "https://framerusercontent.com/images/RD5eBk8jkVfFNxEWEuQBPWmUBU.png"
+cover: "/media/projects/bikeshare-equity/01.png"
 media:
-  - { src: "https://framerusercontent.com/images/pINNPOs5sNbFHMLhOFlpFDiDxLU.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/gaa5EM4FkdqVGiCtGQGFGGRytBA.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/UPlxYepWvFygwENHPKIPP2tCtM0.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/Os4tyCnsbPMzfK4FXe3uMNyD5w.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/ADJssZl70zp1px7oxJi6iFF86T0.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/LpnPdqYamSTIncTDWdOPtcnthxc.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/XttrEcRLWHz1sS9VoBNMRCooh3A.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/zH9ZqWtymIvSRj97Jc8UZUP0AR8.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/W2FY8gm4iU1FY8gmlvc1PsG3ODM.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/Kf4tUIbcRGITieLiEKp39zmRz5s.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/YzkkgY661uWgeOEB5zYg1ReZlxw.png", alt: "" }
+  - { src: "/media/projects/bikeshare-equity/02.png", alt: "" }
+  - { src: "/media/projects/bikeshare-equity/03.png", alt: "" }
+  - { src: "/media/projects/bikeshare-equity/04.png", alt: "" }
+  - { src: "/media/projects/bikeshare-equity/05.png", alt: "" }
+  - { src: "/media/projects/bikeshare-equity/06.png", alt: "" }
+  - { src: "/media/projects/bikeshare-equity/07.png", alt: "" }
+  - { src: "/media/projects/bikeshare-equity/08.png", alt: "" }
+  - { src: "/media/projects/bikeshare-equity/09.png", alt: "" }
+  - { src: "/media/projects/bikeshare-equity/10.png", alt: "" }
+  - { src: "/media/projects/bikeshare-equity/11.png", alt: "" }
+  - { src: "/media/projects/bikeshare-equity/12.png", alt: "" }
 ---
 
 This is an equity audit study, not a prediction optimization project.

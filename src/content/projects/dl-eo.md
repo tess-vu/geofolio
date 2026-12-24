@@ -10,7 +10,7 @@ team:
 skills: [python, machine-learning, remote-sensing, computer-vision]
 keywords: ["CNN", "Computer Vision", "MobileNetV2", "Multispectral", "Raster Data", "Random Forest", "Semantic Segmentation", "Sentinel-2", "STAC API", "Transfer Learning", "U-Net", "3DEP DEM", "Cloud-Native Geospatial", "Dask", "Dice Focal Loss", "dNBR", "Earth Observation", "EuroSAT", "Google Earth Engine", "Keras", "Spatial Cross-Validation", "TensorFlow", "Wildfire Damage", "xarray"]
 links:
-  - { label: "Project site", href: "https://tess-vu.github.io/vision-EO" }
+  - { label: "Project Site", href: "https://tess-vu.github.io/vision-EO" }
   - { label: "GitHub", href: "https://github.com/tess-vu/vision-EO" }
 lat: 34.10640979073965
 lon: -118.34932524681612
@@ -19,7 +19,7 @@ contourCrop: { zoom: 2 }
 summary: "Cloud-native machine learning and deep learning workflows for multispectral land-cover classification and post-wildfire structural damage segmentation."
 summaryVi: "Dự án xây dựng các quy trình học máy và học sâu dành riêng cho nền tảng đám mây. Một quy trình dùng ảnh đa phổ để phân loại lớp phủ mặt đất. Quy trình còn lại dùng kỹ thuật phân đoạn ảnh để khoanh vùng những phần công trình bị hư hại sau cháy rừng."
 wip: false
-cover: "https://framerusercontent.com/images/LaD9ACeUaAqZ03dWrSAINJViPk.png"
+cover: "/media/projects/dl-eo/01.png"
 ---
 
 This repository and portfolio encompass applied machine learning and computer vision workflows for Earth observation, developed using a modern, cloud-native geospatial stack (`pystac-client`, `odc-stac`, `rioxarray`, `xarray`, and `TensorFlow`/`Keras`). Moving from classical pixel-based algorithms to deep convolutional architectures, these projects examine how spatial locality, spectral depth, and topographic context drive predictive performance on satellite imagery.

@@ -14,7 +14,7 @@ contourSource: utah
 summary: "A parametric fiber optic network design system featuring impedance-based routing and automated bill of materials generation for resource-constrained environments."
 summaryVi: "Hệ thống hỗ trợ thiết kế mạng cáp quang ở những nơi có nguồn lực hạn chế. Người dùng có thể điều chỉnh các tham số thiết kế, chọn tuyến dựa trên trở kháng và tự động lập bảng kê vật tư."
 wip: true
-cover: "https://framerusercontent.com/images/LaD9ACeUaAqZ03dWrSAINJViPk.png"
+cover: "/media/projects/light-link/01.png"
 ---
 
 The Fiber Network Design System is a parametric fiber optic network design tool built for resource-constrained environments. The system operates entirely offline on modest hardware without requiring specialized commercial GIS software or high-resolution LiDAR data, owing to its design to accelerate Outside Plant (OSP) telecommunications workflows. It provides a complete pipeline from raw hand-drawn polygons to engineered network topologies and detailed cost estimates for municipal planning and rural broadband projects.

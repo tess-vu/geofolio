@@ -20,19 +20,19 @@ lon: -75.19877431476016
 contourSource: philadelphia
 summary: "An automated valuation model leveraging hedonic OLS regression, spatial feature engineering, and demographic data to predict residential property prices and identify assessment inequities in Philadelphia."
 summaryVi: "Mô hình định giá tự động dùng hồi quy hedonic theo phương pháp bình phương tối thiểu thông thường (OLS) để dự báo giá nhà và phát hiện những điểm thiếu công bằng trong việc thẩm định giá ở Philadelphia. Mô hình sử dụng thông tin nhân khẩu học cùng các biến được xây dựng từ dữ liệu không gian."
-cover: "https://framerusercontent.com/images/cvodFH9jeqzLedhm322Lo5i66Gc.png"
+cover: "/media/projects/mass-appraisal/01.png"
 media:
-  - { src: "https://framerusercontent.com/images/T1YqzWv9cuhFpiSEChDCNU870.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/U0cO5KOZBudUHo2b3o3WSTxJ16Q.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/cvodFH9jeqzLedhm322Lo5i66Gc.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/sP8KVzOGdUtFPUt59zN9pl4H1E.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/VtYskdnwYk12dYxfyATlS40x9ck.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/7LJQ20zKbsNaoiYpyw7IykIdeDo.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/2fingwdOVlmSQcgxBzbzT5WUBNs.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/ph4wtua1IElF3Nq1A0kTBMEMgM.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/MJneotpU3fy1pzaSXJx3idTyGI.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/nNCQYoqDUuYocwxa1DT4aYHzg.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/YsH2PnPZr62R8UnTOQJ1iF3ICY.png", alt: "" }
+  - { src: "/media/projects/mass-appraisal/02.png", alt: "" }
+  - { src: "/media/projects/mass-appraisal/03.png", alt: "" }
+  - { src: "/media/projects/mass-appraisal/01.png", alt: "" }
+  - { src: "/media/projects/mass-appraisal/04.png", alt: "" }
+  - { src: "/media/projects/mass-appraisal/05.png", alt: "" }
+  - { src: "/media/projects/mass-appraisal/06.png", alt: "" }
+  - { src: "/media/projects/mass-appraisal/07.png", alt: "" }
+  - { src: "/media/projects/mass-appraisal/08.png", alt: "" }
+  - { src: "/media/projects/mass-appraisal/09.png", alt: "" }
+  - { src: "/media/projects/mass-appraisal/10.png", alt: "" }
+  - { src: "/media/projects/mass-appraisal/11.png", alt: "" }
 ---
 
 This project develops a hedonic price model to estimate the fair market value of residential properties in Philadelphia, Pennsylvania. By quantifying the intangible value of spatial proximity and socioeconomic context alongside standard structural attributes, the analysis provides a robust automated valuation model (AVM) for mass appraisal and market analysis. 

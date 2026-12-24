@@ -15,19 +15,19 @@ lon: -74.006
 contourSource: nyc
 summary: "Analyzing how environmental, socioeconomic, and urban morphology factors influence 311 quality of life complaints under extreme heat versus normal heat conditions using Random Forest and SHAP."
 summaryVi: "Nghiên cứu dùng Random Forest và SHAP để phân tích những phản ánh về chất lượng cuộc sống mà người dân gửi qua hệ thống 311. Khi trời nóng gay gắt, ảnh hưởng của các yếu tố môi trường, kinh tế, xã hội và hình thái đô thị đến những phản ánh này thay đổi ra sao so với những ngày nóng bình thường?"
-cover: "https://framerusercontent.com/images/42si9Vut7gKi42XYP2xqh2so.png"
+cover: "/media/projects/hot-city/01.png"
 media:
-  - { src: "https://framerusercontent.com/images/SG0Kj4rhUdKQ5VKfIYxd3Bl6oQc.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/3x9VD5BGH3jo40ZCMoePE0s0l50.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/7j72klrNuGQ73cZtobIpRteiE.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/or1uXbeVtQ7x60ChjUUPoLHT1pg.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/tASbsWvmSC2w4iCwXVyz3NDzNI.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/RNAHeFmEKsfbfE5u7CDlsp3Wks.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/wOXzp5sCOQ7fi9WJwUNtmLzPZ8.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/sbIG8j7xZRKzHq9qiFFQSazuHKY.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/5AeC7Z0oYySge1Qcf73CGUAyaaQ.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/AUrv9YzEkoUXbIniqdDFzvcRPiY.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/7TCcp36SGnU1KCCA9c4zDfT8oc.png", alt: "" }
+  - { src: "/media/projects/hot-city/02.png", alt: "" }
+  - { src: "/media/projects/hot-city/03.png", alt: "" }
+  - { src: "/media/projects/hot-city/04.png", alt: "" }
+  - { src: "/media/projects/hot-city/05.png", alt: "" }
+  - { src: "/media/projects/hot-city/06.png", alt: "" }
+  - { src: "/media/projects/hot-city/07.png", alt: "" }
+  - { src: "/media/projects/hot-city/08.png", alt: "" }
+  - { src: "/media/projects/hot-city/09.png", alt: "" }
+  - { src: "/media/projects/hot-city/10.png", alt: "" }
+  - { src: "/media/projects/hot-city/11.png", alt: "" }
+  - { src: "/media/projects/hot-city/12.png", alt: "" }
 ---
 
 Extreme heat is one of the deadliest environmental hazards in the United States, significantly impacting urban public health and sustainable development. In dense metropolitan cities like New York City, extreme heat interacts with the built environment, local infrastructure, and the socioeconomic climate to shape where service disruptions and complaints occur, degrading the overall quality of life for residents. This project investigates how environmental, socioeconomic, and urban morphology factors influence New York City 311 service requests during extreme heat weeks versus normal heat weeks. The analysis establishes an Ordinary Least Squares (OLS) regression baseline before utilizing Random Forest machine learning models and SHapley Additive exPlanations (SHAP) to interpret the complex, non-linear drivers of urban complaints.

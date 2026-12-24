@@ -6,9 +6,9 @@ status: reading
 category: "Book"
 link: "https://www.thriftbooks.com/w/a-civic-technologists-practice-guide/26895333/"
 source: "thriftbooks"
-cover: "https://framerusercontent.com/images/sGplKNfeFUUWkUzQ3wL7iALEag.png"
+cover: "/media/reflections/civic-technologists-practice-guide/01.png"
 media:
-  - { src: "https://framerusercontent.com/images/A8axlVZbGEuhxMSBC6uNZnIOMU.jpeg", alt: "" }
+  - { src: "/media/reflections/civic-technologists-practice-guide/02.jpeg", alt: "" }
 ---
 
 ## Description

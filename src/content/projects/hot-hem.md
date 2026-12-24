@@ -15,19 +15,19 @@ contourSource: hcmc
 summary: "A GeoAI pipeline integrating computer vision and remote sensing to predict micro-scale Land Surface Temperature (LST) and identify the hottest pedestrian routes in Ho Chi Minh City, highlighting systemic infrastructural deficits."
 summaryVi: "Quy trình GeoAI kết hợp thị giác máy tính với viễn thám để dự đoán nhiệt độ bề mặt đất (LST) cho từng khu vực nhỏ ở Thành phố Hồ Chí Minh. Qua việc xác định những tuyến đường đi bộ nóng nhất, nghiên cứu làm rõ những thiếu hụt mang tính hệ thống trong hạ tầng đô thị."
 wip: true
-cover: "https://framerusercontent.com/images/XA8VXf0l142q4Rcpbfn37RRfY7M.jpeg"
+cover: "/media/projects/hot-hem/01.jpeg"
 media:
-  - { src: "https://framerusercontent.com/images/shT0JQeB3Wqn3ayxlVp1RdCwXrU.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/dKoxf8fm6M8MPfw6Bw58liM9fY.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/zvmEen1DllJokpJjwYX5SS0WPfo.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/n5cCOc1nYrdNFEsbvgUW3X5I.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/Dpwmiq3Os8KxFzT7OgCbgfrVD6Y.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/LEVqXkyL3TTY84KCPCopfiS1SM.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/wxNriDjitJVKaJkbwPjrdkkEDpg.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/N5wkFPtcXnq9ySVVDufnS4hfzU.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/4AdalO4c9lx5XoGIP4tMvkb5njo.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/YlDOhKpLBwhB90ZyA8H40dB444.png", alt: "" }
-  - { src: "https://framerusercontent.com/images/EFbDWNfLC8q0oOVNDORgUeqYXpM.png", alt: "" }
+  - { src: "/media/projects/hot-hem/02.png", alt: "" }
+  - { src: "/media/projects/hot-hem/03.png", alt: "" }
+  - { src: "/media/projects/hot-hem/04.png", alt: "" }
+  - { src: "/media/projects/hot-hem/05.png", alt: "" }
+  - { src: "/media/projects/hot-hem/06.png", alt: "" }
+  - { src: "/media/projects/hot-hem/07.png", alt: "" }
+  - { src: "/media/projects/hot-hem/08.png", alt: "" }
+  - { src: "/media/projects/hot-hem/09.png", alt: "" }
+  - { src: "/media/projects/hot-hem/10.png", alt: "" }
+  - { src: "/media/projects/hot-hem/11.png", alt: "" }
+  - { src: "/media/projects/hot-hem/12.png", alt: "" }
 ---
 
 Pedestrian heat exposure is a critical health risk in dense tropical cities, yet standard routing algorithms prioritize shade-finding, subtly transferring the burden of climate adaptation onto individuals. Hot Hẻm is a spatial data science pipeline that operationalizes pedestrian heat exposure in Hồ Chí Minh City (HCMC), Vietnam, by inverting this paradigm. It combines Google Street View (GSV) imagery, semantic image segmentation, and satellite remote sensing to predict micro-scale Land Surface Temperature (LST) across the urban pedestrian network. Applying Dijkstra's algorithm, the system actively seeks the hottest walking paths to pinpoint infrastructure failures and prioritize municipal investments in tree canopy and shaded corridors.

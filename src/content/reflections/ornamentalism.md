@@ -6,9 +6,9 @@ status: reading
 category: "Book"
 link: "https://www.thriftbooks.com/w/ornamentalism_anne-anlin-cheng/19581359/"
 source: "thriftbooks"
-cover: "https://framerusercontent.com/images/eOXE8b78fV7zEZ2Vuw0h50iSs.png"
+cover: "/media/reflections/ornamentalism/01.png"
 media:
-  - { src: "https://framerusercontent.com/images/eIeXymhMtGbtz3gLyRqWDadlnc.jpg", alt: "" }
+  - { src: "/media/reflections/ornamentalism/02.jpg", alt: "" }
 ---
 
 ## Description
