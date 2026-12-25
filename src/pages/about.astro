@@ -64,7 +64,9 @@ const places = PLACES.filter((p) => p.about);
           <BiLabel label="about" />
         </h2>
         <div class="prose">
-          {paragraphs.map((p) => <Translatable en={p.en} vi={p.vi} />)}
+          <Translatable group>
+            {paragraphs.map((p) => <Translatable toggle={false} en={p.en} vi={p.vi} />)}
+          </Translatable>
         </div>
       </section>
 

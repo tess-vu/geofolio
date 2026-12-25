@@ -1,77 +1,150 @@
 ---
 /**
- * English text w/ superscript "Tiếng Việt" toggle in top-right corner. Click scrambles text into Vietnamese version (and back).
- * Usage: <Translatable en="..." vi="..." class="lede" />
+ * English text w/ "Tiếng Việt" toggle that scrambles text into Vietnamese and back.
+ *
+ * Single item:
+ *   <Translatable en="..." vi="..." class="lede" />
+ *
+ * One shared toggle for several items:
+ *   <Translatable group>
+ *     <Translatable toggle={false} en="..." vi="..." />
+ *     <Translatable toggle={false} en="..." vi="..." />
+ *   </Translatable>
  */
 import { LABELS } from '../i18n/labels.ts';
 
 type Tag = 'p' | 'div' | 'span' | 'section';
 
 interface Props {
-  en: string;
-  vi: string;
+  en?: string;
+  vi?: string;
   'as'?: Tag;
   class?: string;
+  toggle?: boolean;
+  group?: boolean;
 }
 
-const { en, vi, as: Element = 'p', class: className } = Astro.props;
+const { en = '', vi = '', as: Element = 'p', class: className, toggle = true, group = false } = Astro.props;
 const enText = en.normalize('NFC');
 const viText = vi.normalize('NFC');
 ---
 
-<Element class:list={['translatable', className]} data-translatable data-en={enText} data-vi={viText}>
-  <button
-    type="button"
-    class="translatable__toggle"
-    lang="vi"
-    aria-pressed="false"
-    aria-label={`${LABELS.translate.vi} / ${LABELS.translate.en}`}
-    title={`${LABELS.translate.en} / ${LABELS.translate.vi}`}
-  >
-    {LABELS.translate.vi}
-  </button>
-  <span class="translatable__text" lang="en" aria-live="polite">
-    {enText}
-  </span>
-</Element>
+{
+  group ? (
+    <div class:list={['translatable-group', className]} data-translatable-group>
+      <button
+        type="button"
+        class="translatable__toggle"
+        lang="vi"
+        aria-pressed="false"
+        aria-label={`${LABELS.translate.vi} / ${LABELS.translate.en}`}
+        title={`${LABELS.translate.en} / ${LABELS.translate.vi}`}
+      >
+        {LABELS.translate.vi}
+      </button>
+      <slot />
+    </div>
+  ) : (
+    <Element class:list={['translatable', className]} data-translatable data-en={enText} data-vi={viText}>
+      {toggle && (
+        <button
+          type="button"
+          class="translatable__toggle"
+          lang="vi"
+          aria-pressed="false"
+          aria-label={`${LABELS.translate.vi} / ${LABELS.translate.en}`}
+          title={`${LABELS.translate.en} / ${LABELS.translate.vi}`}
+        >
+          {LABELS.translate.vi}
+        </button>
+      )}
+      <span class="translatable__text" lang="en" aria-live="polite">
+        {enText}
+      </span>
+    </Element>
+  )
+}
 
 <script>
   import { scrambleText } from '../lib/scramble.ts';
 
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-  for (const root of document.querySelectorAll<HTMLElement>('[data-translatable]')) {
-    const button = root.querySelector<HTMLButtonElement>('.translatable__toggle');
+  interface Item {
+    set: (showVi: boolean) => void;
+  }
+
+  function bindItem(root: HTMLElement): Item | null {
     const text = root.querySelector<HTMLElement>('.translatable__text');
     const en = root.dataset.en ?? '';
     const vi = root.dataset.vi ?? '';
-    if (!button || !text || !vi) continue;
+    if (!text || !vi) return null;
 
-    let showingVi = false;
     let running: ReturnType<typeof scrambleText> | undefined;
 
-    button.addEventListener('click', () => {
-      running?.cancel();
-      const from = text.textContent ?? '';
-      showingVi = !showingVi;
-      const to = showingVi ? vi : en;
-      button.setAttribute('aria-pressed', String(showingVi));
-      text.lang = showingVi ? 'vi' : 'en';
+    return {
+      set(showVi: boolean) {
+        running?.cancel();
+        const from = text.textContent ?? '';
+        const to = showVi ? vi : en;
+        text.lang = showVi ? 'vi' : 'en';
 
-      if (reduceMotion.matches) {
-        text.textContent = to;
-        return;
-      }
-      text.setAttribute('aria-busy', 'true');
-      // Longer texts get slightly longer sweep, capped so paragraph doesn't drag
-      const duration = Math.min(600 + to.length * 1.2, 1800);
-      running = scrambleText(text, from, to, { duration });
-      running.finished.then(() => text.removeAttribute('aria-busy'));
+        if (reduceMotion.matches) {
+          text.textContent = to;
+          return;
+        }
+        text.setAttribute('aria-busy', 'true');
+        // Longer texts get slightly longer sweep, capped so paragraph doesn't drag
+        const duration = Math.min(600 + to.length * 1.2, 1800);
+        running = scrambleText(text, from, to, { duration });
+        running.finished.then(() => text.removeAttribute('aria-busy'));
+      },
+    };
+  }
+
+  // One toggle per item (default).
+  for (const root of document.querySelectorAll<HTMLElement>('[data-translatable]')) {
+    const button = root.querySelector<HTMLButtonElement>('.translatable__toggle');
+    if (!button) continue;
+    const item = bindItem(root);
+    if (!item) continue;
+
+    let showingVi = false;
+    button.addEventListener('click', () => {
+      showingVi = !showingVi;
+      button.setAttribute('aria-pressed', String(showingVi));
+      item.set(showingVi);
+    });
+  }
+
+  // One shared toggle for whole group.
+  for (const group of document.querySelectorAll<HTMLElement>('[data-translatable-group]')) {
+    const button = group.querySelector<HTMLButtonElement>(':scope > .translatable__toggle');
+    if (!button) continue;
+    const items = Array.from(group.querySelectorAll<HTMLElement>('[data-translatable]'))
+      .map(bindItem)
+      .filter((item): item is Item => item !== null);
+    if (!items.length) continue;
+
+    let showingVi = false;
+    button.addEventListener('click', () => {
+      showingVi = !showingVi;
+      button.setAttribute('aria-pressed', String(showingVi));
+      for (const item of items) item.set(showingVi);
     });
   }
 </script>
 
 <style>
+  .translatable-group {
+    display: flow-root;
+  }
+  .translatable-group > .translatable {
+    margin-block-start: var(--space-3);
+  }
+  .translatable-group > .translatable:first-of-type {
+    margin-block-start: 0;
+  }
   .translatable__toggle {
     float: right;
     position: relative;
