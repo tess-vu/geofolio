@@ -137,10 +137,11 @@ const places = PLACES.filter((p) => p.about);
   .subnav a {
     color: var(--ink);
     text-decoration: none;
+    border-block-end: 1px solid transparent;
     --bilabel-size: var(--step--1);
   }
   .subnav a:hover {
-    text-decoration: underline;
+    border-block-end-color: currentColor;
   }
   .about__main {
     display: grid;
@@ -202,7 +203,7 @@ const places = PLACES.filter((p) => p.about);
     width: 1rem;
     height: 0.9rem;
     translate: 0 -50%;
-    background: var(--active-mark);
+    background: var(--mark);
     clip-path: polygon(50% 0, 100% 100%, 0 100%);
   }
   @media (forced-colors: active) {
@@ -224,7 +225,7 @@ const places = PLACES.filter((p) => p.about);
     width: 1rem;
     height: 0.9rem;
     flex: none;
-    background: var(--active-mark);
+    background: var(--mark);
     clip-path: polygon(50% 0, 100% 100%, 0 100%);
   }
   @media (max-width: 48rem) {

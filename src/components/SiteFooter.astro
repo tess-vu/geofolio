@@ -40,6 +40,9 @@ const contacts = [
     <p class="colophon">
       © {year}
       {SITE.name}. {SITE.rights}
+      <a href={SITE.repo} rel="noopener">
+        Site crafted by {SITE.name}.
+      </a>
     </p>
   </div>
 </footer>
@@ -103,7 +106,12 @@ const contacts = [
     mask: var(--contact-icon) center / contain no-repeat;
   }
   .colophon {
+    display: grid;
+    gap: var(--space-1);
     font-size: var(--step--1);
+  }
+  .colophon a {
+    color: var(--mark-2);
   }
   @media (max-width: 36rem) {
     .contacts {

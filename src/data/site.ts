@@ -11,6 +11,7 @@ export const SITE = {
     { label: 'Work GitHub', href: 'https://github.com/tessa-vu' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/tessa-vu' },
   ],
+  repo: 'https://github.com/tess-vu/geofolio',
   /**
    * Contour file shown behind home hero (place id from places.ts, produced by
    * `npm run contours`). Falls back to generated contours until file exists

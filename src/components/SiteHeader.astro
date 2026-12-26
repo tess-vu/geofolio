@@ -81,7 +81,7 @@ const nav: { key: LabelKey; href: string; id?: NavId }[] = [
   .wordmark__mark {
     width: 0.9em;
     height: 0.8em;
-    background: var(--accent);
+    background: var(--mark);
     clip-path: polygon(50% 0, 100% 100%, 0 100%);
   }
   nav {
@@ -117,6 +117,9 @@ const nav: { key: LabelKey; href: string; id?: NavId }[] = [
     color: var(--ink);
     font: 500 var(--step--1) / 1.4 var(--font-mono);
     cursor: pointer;
+  }
+  .theme-toggle:hover {
+    border-color: var(--mark-2);
   }
   :global(html:not([data-theme='uv'])) .theme-toggle__opt[data-opt='daylight'],
   :global(html[data-theme='uv']) .theme-toggle__opt[data-opt='uv'] {

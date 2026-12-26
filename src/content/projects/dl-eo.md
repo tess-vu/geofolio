@@ -1,6 +1,6 @@
 ---
 title: "Deep Learning for Earth Observation: Wildfire Damage and Multispectral Vision"
-code: PHL
+code: LA
 index: 11
 date: "2026-01"
 role: "AI/ML Engineer"

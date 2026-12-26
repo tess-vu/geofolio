@@ -21,8 +21,11 @@
   --rule: color-mix(in oklab, var(--line-lo) 40%, var(--paper));
   --rule-strong: color-mix(in oklab, var(--ink) 60%, var(--paper));
   --tile-frame: color-mix(in oklab, var(--line-lo) 55%, var(--paper));
-  /* fixed (palette-independent) red for active triangle on /about */
+  /* fixed (palette-independent) red for translation toggle, daylight footer links, contour peaks */
   --active-mark: oklch(0.58 0.22 27);
+  /* fixed (palette-independent) interaction marks, same red/yellow in both themes */
+  --mark: oklch(0.7 0.2527 30.19);
+  --mark-2: oklch(0.8 0.1782 79.17);
   color-scheme: dark;
 
   /* Type */
