@@ -69,9 +69,10 @@ const viText = vi.normalize('NFC');
   import { scrambleText } from '../lib/scramble.ts';
 
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const GLYPH_FONT = "'HINO Aloraglyphs'";
 
   interface Item {
-    set: (showVi: boolean) => void;
+    set: (showVi: boolean) => Promise<void>;
   }
 
   function bindItem(root: HTMLElement): Item | null {
@@ -83,7 +84,7 @@ const viText = vi.normalize('NFC');
     let running: ReturnType<typeof scrambleText> | undefined;
 
     return {
-      set(showVi: boolean) {
+      async set(showVi: boolean) {
         running?.cancel();
         const from = text.textContent ?? '';
         const to = showVi ? vi : en;
@@ -93,10 +94,13 @@ const viText = vi.normalize('NFC');
           text.textContent = to;
           return;
         }
+        // First click may land while glyph font is still downloading, wait rather than swap mid-scramble
+        await document.fonts.load(`16px ${GLYPH_FONT}`);
         text.setAttribute('aria-busy', 'true');
         // Longer texts get slightly longer sweep, capped so paragraph doesn't drag
         const duration = Math.min(600 + to.length * 1.2, 1800);
-        running = scrambleText(text, from, to, { duration });
+        // running = scrambleText(text, from, to, { duration });
+        running = scrambleText(text, from, to, { duration, font: GLYPH_FONT });
         running.finished.then(() => text.removeAttribute('aria-busy'));
       },
     };
@@ -110,10 +114,10 @@ const viText = vi.normalize('NFC');
     if (!item) continue;
 
     let showingVi = false;
-    button.addEventListener('click', () => {
+    button.addEventListener('click', async () => {
       showingVi = !showingVi;
       button.setAttribute('aria-pressed', String(showingVi));
-      item.set(showingVi);
+      await item.set(showingVi);
     });
   }
 
@@ -127,10 +131,10 @@ const viText = vi.normalize('NFC');
     if (!items.length) continue;
 
     let showingVi = false;
-    button.addEventListener('click', () => {
+    button.addEventListener('click', async () => {
       showingVi = !showingVi;
       button.setAttribute('aria-pressed', String(showingVi));
-      for (const item of items) item.set(showingVi);
+      for (const item of items) await item.set(showingVi);
     });
   }
 </script>

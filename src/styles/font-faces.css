@@ -87,6 +87,14 @@
 }
 
 @font-face {
+  font-family: 'HINO Aloraglyphs';
+  src: url('../assets/fonts/HINO Aloraglyphs.otf') format('opentype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'Patriot';
   src: url('../assets/fonts/Patriot-v1.0-1/Patriot-v1.0/Fonts/Patriot-Light.woff2') format('woff2');
   font-style: normal;

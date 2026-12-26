@@ -5,6 +5,7 @@ import '../styles/font-faces.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
 import '../styles/contours.css';
+import aloraFontUrl from '../assets/fonts/HINO Aloraglyphs.otf?url';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import BiLabel from '../components/BiLabel.astro';
@@ -35,6 +36,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     {canonical && !noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" href={withBase('favicon.svg')} type="image/svg+xml" />
+    <link rel="preload" href={withBase(aloraFontUrl)} as="font" type="font/otf" crossorigin />
     <script is:inline set:html={themeScript()} />
   </head>
   <body>
